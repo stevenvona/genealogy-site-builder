@@ -1,0 +1,46 @@
+# --- Private Family Data & Local Config ---
+data/family.json
+data/private/
+family_config.json
+family_config.local.json
+*.local.json
+
+# --- Secrets & Credentials ---
+secrets/*
+!secrets/README.md
+.env
+.env.*
+*password*.txt
+*credentials*.txt
+*.key
+*.pem
+
+# --- Personal Source Media & Private Records ---
+sources/documents/*
+!sources/documents/.gitkeep
+sources/obituaries/*
+!sources/obituaries/.gitkeep
+sources/photos/*
+!sources/photos/README.md
+sources/private/*
+!sources/private/.gitkeep
+sources/raw_html/
+
+# --- Generated Outputs & Exports ---
+website/
+incoming_submissions/
+*.ged
+*.gedcom
+*.pdf
+*.doc
+*.docx
+!Family_Tree_Starter_Worksheet.docx
+
+# --- Python / OS / Editor Files ---
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

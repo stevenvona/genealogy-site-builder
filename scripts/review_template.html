@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<meta name="theme-color" content="#10213b" />
+<title>Review Family Submissions — __SITE_TITLE__</title>
+<style>
+  :root {
+    --paper: #f8f5ef;
+    --paper-warm: #f1ece2;
+    --surface: #ffffff;
+    --ink: #1a2130;
+    --muted: #525e70;
+    --border: #e3dccf;
+    --navy: #183257;
+    --navy-dark: #10213b;
+    --gold: #b8862b;
+    --gold-soft: #fdf8ec;
+    --green: #15803d;
+    --red: #b91c1c;
+    --shadow-sm: 0 2px 8px rgba(16, 33, 59, 0.06);
+    --shadow-md: 0 10px 28px rgba(16, 33, 59, 0.12);
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--paper); color: var(--ink); line-height: 1.5; font-size: 16px;
+  }
+  h1, h2, h3, .serif { font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif; }
+  button { font-family: inherit; cursor: pointer; }
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--navy-dark); color: #fff; border-bottom: 3px solid var(--gold);
+    padding: 11px 18px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+  }
+  .crest {
+    width: 34px; height: 34px; border-radius: 50%;
+    background: linear-gradient(145deg, #d4a64a, #9a6c1c);
+    color: var(--navy-dark); font-family: Georgia, serif; font-weight: 700; font-size: 15px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand-title { font-family: Georgia, serif; font-size: 17px; font-weight: 700; }
+  .brand-sub { font-size: 11px; color: #cbd5e1; letter-spacing: 0.5px; text-transform: uppercase; display: block; }
+  .top-right { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+  .top-link {
+    background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.22);
+    padding: 7px 12px; border-radius: 9px; font-size: 13.5px; font-weight: 600; text-decoration: none;
+  }
+  .container { max-width: 920px; margin: 0 auto; padding: 24px 16px 64px; }
+  .login-card {
+    max-width: 440px; margin: 48px auto; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 18px; padding: 28px 24px; box-shadow: var(--shadow-md);
+  }
+  .login-card h1 { margin: 0 0 8px; font-size: 24px; color: var(--navy-dark); }
+  .login-card p { margin: 0 0 18px; font-size: 14.5px; color: var(--muted); }
+  .field-input {
+    width: 100%; padding: 12px 14px; font-size: 16px; border: 2px solid #cbd5e1; border-radius: 10px; margin-bottom: 12px;
+  }
+  .field-input:focus { outline: none; border-color: var(--navy); }
+  .show-pw { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 16px; cursor: pointer; }
+  .btn {
+    border: none; border-radius: 10px; padding: 10px 15px; font-size: 14px; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px;
+    text-decoration: none;
+  }
+  .btn-primary { background: var(--navy); color: #fff; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-red { background: #fef2f2; color: var(--red); border: 1px solid #fecaca; }
+  .btn-ghost { background: var(--paper-warm); color: var(--navy); border: 1px solid var(--border); }
+  .btn:disabled { opacity: 0.5; cursor: default; }
+  .err-box {
+    background: #fef2f2; color: var(--red); border: 1px solid #fecaca;
+    border-radius: 10px; padding: 10px 13px; font-size: 14px; margin-bottom: 14px; display: none;
+  }
+  .notice-box {
+    background: var(--gold-soft); color: #6c460c; border: 1px solid #e7c677; border-left: 4px solid var(--gold);
+    border-radius: 12px; padding: 12px 15px; font-size: 14px; margin-bottom: 18px;
+  }
+  .tabs-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .tabs { display: inline-flex; background: var(--paper-warm); padding: 4px; border-radius: 12px; border: 1px solid var(--border); }
+  .tab {
+    border: none; background: transparent; padding: 8px 14px; border-radius: 9px; font-size: 14px;
+    font-weight: 700; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; min-height: 38px;
+  }
+  .tab.active { background: var(--navy); color: #fff; }
+  .tab-count {
+    font-size: 12px; padding: 1px 7px; border-radius: 99px; background: rgba(16,33,59,0.1);
+  }
+  .tab.active .tab-count { background: rgba(255,255,255,0.22); color: #fff; }
+  .sub-list { display: flex; flex-direction: column; gap: 14px; }
+  .sub-card {
+    background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--gold);
+    border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow-sm);
+  }
+  .sub-card.approved { border-left-color: var(--green); }
+  .sub-card.rejected { border-left-color: #94a3b8; }
+  .sub-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+  .sub-cat {
+    display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+    padding: 3px 9px; border-radius: 99px; background: #edf2f8; color: var(--navy);
+  }
+  .sub-date { font-size: 12.5px; color: var(--muted); }
+  .sub-person { font-family: Georgia, serif; font-size: 18px; font-weight: 700; color: var(--navy-dark); margin: 4px 0 2px; }
+  .sub-person a { color: inherit; text-decoration: underline; text-decoration-color: var(--gold); }
+  .sub-meta { font-size: 13.5px; color: var(--muted); margin-bottom: 10px; }
+  .sub-details {
+    background: var(--paper); border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+    font-size: 14.5px; white-space: pre-wrap; margin-bottom: 12px;
+  }
+  .sub-photo-wrap { margin-bottom: 12px; display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+  .sub-photo { max-width: 280px; max-height: 260px; border-radius: 10px; border: 1px solid var(--border); background: #eee; object-fit: cover; }
+  .sub-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pub-badge {
+    display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px;
+    padding: 3px 9px; border-radius: 99px; background: #dcfce7; color: #166534; margin-left: 6px;
+  }
+  .assign-box {
+    background: var(--paper); border: 1px solid var(--border); border-radius: 10px;
+    padding: 10px 12px; margin-bottom: 12px; font-size: 13.5px;
+  }
+  .assign-box label { display: block; font-weight: 700; color: var(--navy); margin-bottom: 5px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .assign-box select { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
+  .upload-card {
+    background: var(--surface); border: 1px solid var(--border); border-top: 5px solid var(--navy);
+    border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow-sm);
+  }
+  .upload-card h2 { margin: 0 0 6px; font-size: 21px; color: var(--navy-dark); }
+  .upload-card p { margin: 0 0 16px; font-size: 14px; color: var(--muted); }
+  .up-label { display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); margin-bottom: 5px; }
+  .picker-wrap { position: relative; margin-bottom: 14px; }
+  .picker-results {
+    max-height: 220px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px;
+    background: var(--surface); margin-top: -6px; margin-bottom: 8px; box-shadow: var(--shadow-sm);
+  }
+  .picker-item {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%;
+    border: none; background: none; border-bottom: 1px solid var(--paper-warm); padding: 9px 12px;
+    text-align: left; font-size: 14.5px; color: var(--ink);
+  }
+  .picker-item:hover, .picker-item:active { background: var(--paper); }
+  .picker-item small { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+  .selected-pill {
+    display: inline-flex; align-items: center; gap: 8px; background: #edf2f8; color: var(--navy);
+    border: 1px solid #cbd5e1; border-radius: 99px; padding: 6px 8px 6px 14px; font-size: 14px; font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .selected-pill button {
+    border: none; background: rgba(16,33,59,0.14); color: var(--navy); width: 22px; height: 22px;
+    border-radius: 50%; font-size: 15px; line-height: 1; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .circle-preview {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    background: var(--paper); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 12px 0 16px;
+  }
+  .circle-preview img {
+    width: 78px; height: 78px; border-radius: 50%; object-fit: cover; object-position: 50% 25%;
+    border: 3px solid var(--navy); background: #e8e2d7;
+  }
+  .ok-box {
+    background: #eefaf2; border: 1px solid #86efac; border-left: 4px solid var(--green); color: #14532d;
+    border-radius: 11px; padding: 14px 16px; font-size: 14.5px; margin-top: 14px;
+    display: none; align-items: center; gap: 14px; flex-wrap: wrap;
+  }
+  .ok-box.show { display: flex; }
+  .ok-box img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; border: 2px solid var(--green); }
+  .empty {
+    background: var(--surface); border: 1px dashed var(--border); border-radius: var(--radius);
+    padding: 40px 20px; text-align: center; color: var(--muted); font-size: 15px;
+  }
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px);
+    background: var(--navy-dark); color: #fff; padding: 10px 18px; border-radius: 12px;
+    font-size: 14px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.2s; z-index: 90;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  @media (max-width: 600px) {
+    .tabs { width: 100%; flex-wrap: wrap; }
+    .tab { flex: 1 1 45%; justify-content: center; padding: 8px 6px; font-size: 13px; }
+    .sub-actions .btn { flex: 1; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="crest">__MONOGRAM__</div>
+  <div>
+    <span class="brand-title">Submission Review Queue</span>
+    <span class="brand-sub">__SITE_TITLE__ Admin</span>
+  </div>
+  <div class="top-right">
+    <a class="top-link" href="index.html">&larr; Family Tree</a>
+    <button class="top-link hidden" id="signout-btn" onclick="signOut()">Sign Out</button>
+  </div>
+</header>
+
+<main class="container">
+  <section id="login-view" class="login-card">
+    <h1>Admin Verification</h1>
+    <p>Sign in with your separate Admin password to inspect, approve, or reject family updates and photo uploads.</p>
+    <div class="err-box" id="login-err"></div>
+    <form onsubmit="event.preventDefault(); signIn();">
+      <input type="password" id="admin-pass" class="field-input" placeholder="Enter admin password..." autocomplete="current-password" />
+      <label class="show-pw">
+        <input type="checkbox" onchange="document.getElementById('admin-pass').type = this.checked ? 'text' : 'password'" />
+        Show password
+      </label>
+      <button type="submit" class="btn btn-primary" id="login-btn" style="width:100%;">Sign In</button>
+    </form>
+  </section>
+
+  <section id="queue-view" class="hidden">
+    <div class="notice-box">
+      <strong>Live Photo Publishing Enabled.</strong> Photos uploaded in <em>+ Upload Photo</em>—and photo submissions you click <em>Approve &amp; Publish</em> on—appear immediately on the live family tree (EXIF/GPS stripped &amp; auto-cropped). Run <code>python3 scripts/ftp_deploy.py --pull-submissions</code> anytime to back up everything locally.
+    </div>
+    <div class="tabs-bar">
+      <div class="tabs" role="tablist">
+        <button class="tab active" id="tab-pending" onclick="switchTab('pending')">Pending <span class="tab-count" id="cnt-pending">0</span></button>
+        <button class="tab" id="tab-approved" onclick="switchTab('approved')">Approved <span class="tab-count" id="cnt-approved">0</span></button>
+        <button class="tab" id="tab-rejected" onclick="switchTab('rejected')">Rejected <span class="tab-count" id="cnt-rejected">0</span></button>
+        <button class="tab" id="tab-upload" onclick="switchTab('upload')">+ Upload Photo</button>
+      </div>
+      <button class="btn btn-ghost" id="refresh-btn" onclick="loadQueue()">&#8635; Refresh</button>
+    </div>
+    <div class="err-box" id="queue-err"></div>
+    <div class="sub-list" id="sub-list"></div>
+
+    <div id="upload-panel" class="upload-card hidden">
+      <h2>Direct Live Portrait Upload</h2>
+      <p>Upload a portrait straight to any person on the family tree—no approval queue and no local rebuild required.</p>
+      <div class="err-box" id="up-err"></div>
+      <label class="up-label" for="up-search">1. Choose Family Member</label>
+      <div id="up-selected-wrap"></div>
+      <div class="picker-wrap" id="up-picker-wrap">
+        <input type="search" id="up-search" class="field-input" placeholder="Start typing a name (e.g., Catherine, Thomas, Michele)..." autocomplete="off" oninput="filterPicker()" />
+        <div class="picker-results hidden" id="up-results"></div>
+      </div>
+
+      <label class="up-label" for="up-file">2. Choose Portrait Photo (JPG, PNG, or WebP up to 8 MB)</label>
+      <input type="file" id="up-file" class="field-input" accept="image/jpeg,image/png,image/webp" onchange="onDirectPhotoChange()" style="padding:10px;" />
+
+      <div class="circle-preview hidden" id="up-preview">
+        <img id="up-preview-img" alt="Portrait crop preview" />
+        <div style="font-size:13.5px;color:var(--muted);">
+          <strong style="display:block;color:var(--ink);">Tree Preview</strong>
+          Auto-cropped into a 240&times;240 portrait thumbnail with EXIF/GPS metadata stripped.
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-green" id="up-submit-btn" onclick="uploadDirectPortrait()" style="width:100%;min-height:48px;">Upload &amp; Publish Live Now</button>
+
+      <div class="ok-box" id="up-ok">
+        <img id="up-ok-img" alt="Published portrait" />
+        <div id="up-ok-text"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const API = "api/review.php";
+const PEOPLE_INDEX = /*__PEOPLE_INDEX__*/[];
+const PEOPLE_MAP = Object.fromEntries(PEOPLE_INDEX.map(p => [p.id, p]));
+let adminPass = "";
+let currentTab = "pending";
+let queueData = { pending: [], approved: [], rejected: [] };
+let blobUrls = [];
+let upSelectedPid = "";
+let upPreviewUrl = null;
+
+try { adminPass = sessionStorage.getItem("vm_admin_pass") || ""; } catch (_) {}
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(window._t); window._t = setTimeout(() => t.classList.remove("show"), 2600);
+}
+function showErr(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg; el.style.display = msg ? "block" : "none";
+}
+function clearBlobs() {
+  blobUrls.forEach(u => URL.revokeObjectURL(u));
+  blobUrls = [];
+}
+
+async function apiPost(fields) {
+  const fd = new FormData();
+  for (const [k, v] of Object.entries(fields)) fd.append(k, v);
+  return fetch(API, { method: "POST", body: fd, headers: { "X-Admin-Pass": adminPass } });
+}
+
+async function signIn() {
+  const inp = document.getElementById("admin-pass");
+  const val = inp.value.trim();
+  if (!val) { showErr("login-err", "Please enter the admin password."); return; }
+  showErr("login-err", "");
+  const btn = document.getElementById("login-btn");
+  btn.disabled = true; btn.textContent = "Checking...";
+  adminPass = val;
+  const ok = await loadQueue(true);
+  btn.disabled = false; btn.textContent = "Sign In";
+  if (ok) {
+    try { sessionStorage.setItem("vm_admin_pass", adminPass); } catch (_) {}
+    document.getElementById("login-view").classList.add("hidden");
+    document.getElementById("queue-view").classList.remove("hidden");
+    document.getElementById("signout-btn").classList.remove("hidden");
+  } else {
+    adminPass = "";
+  }
+}
+
+function signOut() {
+  adminPass = ""; clearBlobs();
+  try { sessionStorage.removeItem("vm_admin_pass"); } catch (_) {}
+  document.getElementById("admin-pass").value = "";
+  document.getElementById("queue-view").classList.add("hidden");
+  document.getElementById("signout-btn").classList.add("hidden");
+  document.getElementById("login-view").classList.remove("hidden");
+}
+
+async function loadQueue(isLogin = false) {
+  const errId = isLogin ? "login-err" : "queue-err";
+  showErr(errId, "");
+  try {
+    const resp = await apiPost({ action: "list" });
+    if (resp.status === 404 || resp.status === 405 || resp.status === 501) {
+      showErr(errId, "Local preview mode: review.php requires a PHP-enabled host to load live submissions.");
+      return false;
+    }
+    if (resp.status === 401) {
+      showErr(errId, "Incorrect admin password.");
+      if (!isLogin) signOut();
+      return false;
+    }
+    const text = await resp.text();
+    let data;
+    try { data = JSON.parse(text); } catch (_) {
+      showErr(errId, "Server did not return JSON — make sure api/review.php is running on a PHP host.");
+      return false;
+    }
+    if (!resp.ok || !data.ok) {
+      showErr(errId, data.error || "Could not load submissions.");
+      return false;
+    }
+    queueData = { pending: data.pending || [], approved: data.approved || [], rejected: data.rejected || [] };
+    document.getElementById("cnt-pending").textContent = queueData.pending.length;
+    document.getElementById("cnt-approved").textContent = queueData.approved.length;
+    document.getElementById("cnt-rejected").textContent = queueData.rejected.length;
+    renderList();
+    return true;
+  } catch (e) {
+    showErr(errId, "Could not reach api/review.php. Open this page on your live HTTPS host.");
+    return false;
+  }
+}
+
+function switchTab(t) {
+  currentTab = t;
+  ["pending", "approved", "rejected", "upload"].forEach(k => document.getElementById("tab-" + k).classList.toggle("active", k === t));
+  const isUp = t === "upload";
+  document.getElementById("sub-list").classList.toggle("hidden", isUp);
+  document.getElementById("upload-panel").classList.toggle("hidden", !isUp);
+  document.getElementById("refresh-btn").classList.toggle("hidden", isUp);
+  if (!isUp) renderList();
+}
+
+function formatDate(iso) {
+  try { return new Date(iso).toLocaleString(); } catch (_) { return iso || ""; }
+}
+
+function filterPicker() {
+  const q = (document.getElementById("up-search").value || "").trim().toLowerCase();
+  const box = document.getElementById("up-results");
+  if (!q) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+  const matches = PEOPLE_INDEX.filter(p => (p.name + " " + p.id).toLowerCase().includes(q)).slice(0, 20);
+  if (!matches.length) {
+    box.innerHTML = `<div style="padding:10px 12px;font-size:13.5px;color:var(--muted);">No matching family member.</div>`;
+    box.classList.remove("hidden"); return;
+  }
+  box.innerHTML = matches.map(p => `<button type="button" class="picker-item" onclick="selectUploadPerson('${esc(p.id)}')">
+    <span><strong>${esc(p.name)}</strong> <small>(${esc(p.id)})</small></span>
+    <small>${esc(p.dates)}</small>
+  </button>`).join("");
+  box.classList.remove("hidden");
+}
+
+function selectUploadPerson(pid) {
+  const p = PEOPLE_MAP[pid];
+  if (!p) return;
+  upSelectedPid = pid;
+  document.getElementById("up-picker-wrap").classList.add("hidden");
+  document.getElementById("up-results").classList.add("hidden");
+  document.getElementById("up-selected-wrap").innerHTML = `<div class="selected-pill">
+    <span>${esc(p.name)} <small style="font-weight:500;opacity:0.75;">(${esc(p.id)}${p.dates ? " · " + esc(p.dates) : ""})</small></span>
+    <button type="button" onclick="clearUploadPerson()" aria-label="Change person">&times;</button>
+  </div>`;
+  showErr("up-err", "");
+}
+
+function clearUploadPerson() {
+  upSelectedPid = "";
+  document.getElementById("up-selected-wrap").innerHTML = "";
+  document.getElementById("up-picker-wrap").classList.remove("hidden");
+  const inp = document.getElementById("up-search");
+  inp.value = ""; inp.focus();
+}
+
+function onDirectPhotoChange() {
+  const inp = document.getElementById("up-file");
+  const prev = document.getElementById("up-preview");
+  if (upPreviewUrl) { URL.revokeObjectURL(upPreviewUrl); upPreviewUrl = null; }
+  const f = inp.files && inp.files[0];
+  if (!f) { prev.classList.add("hidden"); return; }
+  if (f.size > 8 * 1024 * 1024) {
+    showErr("up-err", "Please choose a photo 8 MB or smaller.");
+    inp.value = ""; prev.classList.add("hidden"); return;
+  }
+  showErr("up-err", "");
+  upPreviewUrl = URL.createObjectURL(f);
+  document.getElementById("up-preview-img").src = upPreviewUrl;
+  prev.classList.remove("hidden");
+}
+
+async function uploadDirectPortrait() {
+  showErr("up-err", "");
+  const okBox = document.getElementById("up-ok");
+  okBox.classList.remove("show");
+  if (!upSelectedPid) { showErr("up-err", "Please choose a family member first."); return; }
+  const file = document.getElementById("up-file").files[0];
+  if (!file) { showErr("up-err", "Please choose a photo to upload."); return; }
+
+  const btn = document.getElementById("up-submit-btn");
+  btn.disabled = true; btn.textContent = "Uploading & Publishing...";
+  try {
+    const resp = await apiPost({ action: "upload_portrait", person_id: upSelectedPid, photo: file });
+    const data = await resp.json();
+    if (!resp.ok || !data.ok) {
+      showErr("up-err", data.error || "Could not upload portrait.");
+      return;
+    }
+    const p = PEOPLE_MAP[upSelectedPid];
+    const thumbUrl = data.photo_thumb + "?v=" + encodeURIComponent(data.v);
+    document.getElementById("up-ok-img").src = thumbUrl;
+    document.getElementById("up-ok-text").innerHTML = `<strong>Published live!</strong> Portrait for <strong>${esc(p ? p.name : upSelectedPid)}</strong> is now live on the family tree. <a href="index.html#tree/explorer/${encodeURIComponent(upSelectedPid)}" target="_blank" rel="noopener" style="color:var(--navy);font-weight:700;">View on Family Tree &rarr;</a>`;
+    okBox.classList.add("show");
+    document.getElementById("up-file").value = "";
+    document.getElementById("up-preview").classList.add("hidden");
+    if (upPreviewUrl) { URL.revokeObjectURL(upPreviewUrl); upPreviewUrl = null; }
+    toast("Portrait published live!");
+  } catch (_) {
+    showErr("up-err", "Could not reach api/review.php — upload requires the live PHP host.");
+  } finally {
+    btn.disabled = false; btn.textContent = "Upload & Publish Live Now";
+  }
+}
+
+function renderList() {
+  clearBlobs();
+  const list = queueData[currentTab] || [];
+  const box = document.getElementById("sub-list");
+  if (!list.length) {
+    box.innerHTML = `<div class="empty">No ${esc(currentTab)} submissions right now.</div>`;
+    return;
+  }
+  const personOptions = PEOPLE_INDEX.map(p => `<option value="${esc(p.id)}">${esc(p.name)}${p.dates ? " (" + esc(p.dates) + ")" : ""} [${esc(p.id)}]</option>`).join("");
+  box.innerHTML = list.map(s => {
+    const pid = s.person_id || "";
+    const pTitle = s.person_name ? (pid ? `<a href="index.html#tree/explorer/${encodeURIComponent(pid)}" target="_blank" rel="noopener">${esc(s.person_name)}</a> <small style="color:var(--muted);font-family:sans-serif;font-weight:400;">(${esc(pid)})</small>` : esc(s.person_name)) : "General / New Family Member";
+    const meta = `From <strong>${esc(s.submitter_name || "Anonymous")}</strong>${s.contact ? " · " + esc(s.contact) : ""}`;
+    const pubBadge = s.photo_published ? `<span class="pub-badge">Photo Published Live &#10003;</span>` : "";
+    const hasPhoto = !!s.photo_file;
+    const assignBox = (currentTab !== "approved" && hasPhoto && !pid)
+      ? `<div class="assign-box"><label for="assign-${esc(s.id)}">Optional: Assign photo to a relative to publish live on approve</label><select id="assign-${esc(s.id)}"><option value="">— Approve without publishing photo —</option>${personOptions}</select></div>`
+      : "";
+    const approveLbl = (hasPhoto && pid) ? "&#10003; Approve &amp; Publish Photo Live" : "&#10003; Approve";
+    const actions = currentTab === "pending"
+      ? `<button class="btn btn-green" onclick="moveItem('${esc(s.id)}','pending','approve')">${approveLbl}</button>
+         <button class="btn btn-red" onclick="moveItem('${esc(s.id)}','pending','reject')">&times; Reject</button>`
+      : `<button class="btn btn-ghost" onclick="moveItem('${esc(s.id)}','${esc(currentTab)}','restore')">&#8634; Restore to Pending</button>` +
+        (currentTab === "rejected" ? `<button class="btn btn-green" onclick="moveItem('${esc(s.id)}','rejected','approve')">${approveLbl}</button>` : "");
+    const photoSlot = hasPhoto
+      ? `<div class="sub-photo-wrap" id="pw-${esc(s.id)}"><span style="font-size:13px;color:var(--muted);">Loading attached photo...</span></div>`
+      : "";
+    return `<article class="sub-card ${esc(currentTab)}">
+      <div class="sub-head">
+        <span><span class="sub-cat">${esc(s.category || "Update")}</span>${pubBadge}</span>
+        <span class="sub-date">${esc(formatDate(s.created_at))}</span>
+      </div>
+      <div class="sub-person">${pTitle}</div>
+      <div class="sub-meta">${meta}</div>
+      ${s.details ? `<div class="sub-details">${esc(s.details)}</div>` : ""}
+      ${photoSlot}
+      ${assignBox}
+      <div class="sub-actions">${actions}</div>
+    </article>`;
+  }).join("");
+
+  list.filter(s => s.photo_file).forEach(s => fetchPhoto(s.id, currentTab, s.photo_file));
+}
+
+async function fetchPhoto(id, bucket, filename) {
+  const wrap = document.getElementById("pw-" + id);
+  if (!wrap) return;
+  try {
+    const resp = await apiPost({ action: "photo", id, bucket });
+    if (!resp.ok) { wrap.innerHTML = `<span style="font-size:13px;color:var(--red);">Could not load photo.</span>`; return; }
+    const blob = await resp.blob();
+    const url = URL.createObjectURL(blob);
+    blobUrls.push(url);
+    wrap.innerHTML = `<img class="sub-photo" src="${url}" alt="Submitted photo" />
+      <a class="btn btn-ghost" href="${url}" download="${esc(filename)}">Download Photo</a>`;
+  } catch (_) {
+    wrap.innerHTML = `<span style="font-size:13px;color:var(--red);">Error loading photo.</span>`;
+  }
+}
+
+async function moveItem(id, bucket, action) {
+  try {
+    const payload = { action, id, bucket };
+    if (action === "approve") {
+      const sel = document.getElementById("assign-" + id);
+      if (sel && sel.value) {
+        payload.person_id = sel.value;
+        payload.person_name = (PEOPLE_MAP[sel.value] && PEOPLE_MAP[sel.value].name) || "";
+      }
+      payload.publish_photo = "1";
+    }
+    const resp = await apiPost(payload);
+    const data = await resp.json();
+    if (!resp.ok || !data.ok) { toast(data.error || "Action failed"); return; }
+    if (action === "approve" && data.photo_published) toast("Approved & portrait published live!");
+    else if (action === "approve" && data.publish_error) toast("Approved (photo note: " + data.publish_error + ")");
+    else toast(action === "approve" ? "Moved to Approved" : action === "reject" ? "Moved to Rejected" : "Restored to Pending");
+    await loadQueue();
+  } catch (_) {
+    toast("Network error — please try again");
+  }
+}
+
+if (adminPass) {
+  document.getElementById("admin-pass").value = adminPass;
+  signIn();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+  "site_title": "Sample Family Heritage",
+  "site_short_title": "Sample Family",
+  "site_subtitle": "Family Tree & Archive",
+  "monogram": "SF",
+  "data_file": "data/family.json",
+  "passphrase_file": "secrets/passphrase.txt",
+  "admin_pass_file": "secrets/admin-password.txt",
+  "ftp_cred_file": "secrets/ftp-credentials.txt",
+  "ftp_remote_dir": "/sample-family-tree",
+  "default_focus_id": "I_ROOT",
+  "default_branch": "branch1",
+  "branches": [
+    {
+      "key": "branch1",
+      "label": "Line 1 — Surname A",
+      "root": "I_PAT_GF",
+      "collapsed": []
+    },
+    {
+      "key": "branch2",
+      "label": "Line 2 — Surname B",
+      "root": "I_MAT_GF",
+      "collapsed": []
+    }
+  ],
+  "ancestral_origins": [
+    {
+      "town": "Example Hometown",
+      "region": "Country / Region",
+      "note": "Replace with your ancestral hometown details.",
+      "query": "Rome, Italy",
+      "ids": ["I_PAT_GF", "I_MAT_GF"]
+    }
+  ],
+  "pdf_filename": "Sample_Family_Genealogy"
+}

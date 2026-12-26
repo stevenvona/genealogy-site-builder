@@ -1,0 +1,134 @@
+{
+  "sources": {
+    "S1": {
+      "title": "Starter Worksheet Intake",
+      "detail": "Initial placeholder family information modeled after Family_Tree_Starter_Worksheet.docx."
+    }
+  },
+  "people": {
+    "I_PAT_GF": {
+      "id": "I_PAT_GF",
+      "given": "Example",
+      "surname": "Grandfather",
+      "name": "Example Grandfather",
+      "alt_name": "",
+      "sex": "M",
+      "birth": "01 Jan 1920",
+      "birth_place": "Example Hometown, Italy",
+      "death": "15 Jun 1995",
+      "death_place": "Anytown, USA",
+      "line": "branch1",
+      "status": "family_doc",
+      "notes": "Placeholder paternal grandfather record (deceased — full dates visible publicly).",
+      "sources": ["S1"],
+      "residences": [
+        {
+          "year": "1950",
+          "address": "100 Main St., Anytown, USA",
+          "note": "Example historic residence (deceased only)"
+        }
+      ],
+      "burial": {
+        "cemetery": "Example Memorial Park",
+        "location": "Anytown, USA",
+        "plot": "Section A, Lot 1",
+        "fg_id": "",
+        "fg_url": ""
+      },
+      "documents": [],
+      "photo": ""
+    },
+    "I_MAT_GF": {
+      "id": "I_MAT_GF",
+      "given": "Example",
+      "surname": "Grandmother",
+      "name": "Example Grandmother",
+      "alt_name": "",
+      "sex": "F",
+      "birth": "12 Mar 1922",
+      "birth_place": "Example Hometown, Italy",
+      "death": "04 Nov 2002",
+      "death_place": "Anytown, USA",
+      "line": "branch2",
+      "status": "family_doc",
+      "notes": "Placeholder maternal grandmother record (deceased — full dates visible publicly).",
+      "sources": ["S1"],
+      "residences": [],
+      "burial": {
+        "cemetery": "Example Memorial Park",
+        "location": "Anytown, USA",
+        "plot": "Section A, Lot 1",
+        "fg_id": "",
+        "fg_url": ""
+      },
+      "documents": [],
+      "photo": ""
+    },
+    "I_ROOT": {
+      "id": "I_ROOT",
+      "given": "Starting",
+      "surname": "Person",
+      "name": "Starting Person",
+      "alt_name": "",
+      "sex": "U",
+      "birth": "15 May 1980",
+      "birth_place": "Anytown, USA",
+      "death": "",
+      "death_place": "",
+      "line": "branch1",
+      "status": "family_doc",
+      "notes": "Placeholder living person born 15 May 1980 — public build masks exact dates automatically.",
+      "sources": ["S1"],
+      "residences": [
+        {
+          "year": "2020",
+          "address": "999 Private Demo Lane, Anytown, USA",
+          "note": "Should be stripped from public output and encrypted in the vault."
+        }
+      ],
+      "burial": null,
+      "documents": [],
+      "photo": ""
+    },
+    "I_ROOT_SP": {
+      "id": "I_ROOT_SP",
+      "given": "Spouse",
+      "surname": "Partner",
+      "name": "Spouse Partner",
+      "alt_name": "",
+      "sex": "U",
+      "birth": "20 Aug 1982",
+      "birth_place": "Anytown, USA",
+      "death": "",
+      "death_place": "",
+      "line": "spouse",
+      "status": "family_doc",
+      "notes": "Placeholder spouse/partner record (living — exact birth date encrypted in vault).",
+      "sources": ["S1"],
+      "residences": [],
+      "burial": null,
+      "documents": [],
+      "photo": ""
+    }
+  },
+  "families": {
+    "F_PARENTS": {
+      "id": "F_PARENTS",
+      "husb": "I_PAT_GF",
+      "wife": "I_MAT_GF",
+      "marr": "1945",
+      "marr_place": "Anytown, USA",
+      "children": ["I_ROOT"],
+      "notes": ""
+    },
+    "F_ROOT": {
+      "id": "F_ROOT",
+      "husb": "I_ROOT",
+      "wife": "I_ROOT_SP",
+      "marr": "10 Jun 2010",
+      "marr_place": "Anytown, USA",
+      "children": [],
+      "notes": ""
+    }
+  }
+}

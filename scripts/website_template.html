@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="robots" content="noindex, nofollow, noarchive" />
+<title>__SITE_TITLE__</title>
+<style>
+  :root {
+    --paper:#f8f5ef; --surface:#fff; --ink:#1a2130; --muted:#525e70; --border:#e3dccf;
+    --navy:#183257; --navy-dark:#10213b; --gold:#b8862b; --gold-soft:#fdf8ec;
+    --shadow:0 4px 18px rgba(16,33,59,.07); --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+  h1,h2,h3,.serif{font-family:Georgia,"Palatino Linotype",serif}
+  .topbar{position:sticky;top:0;z-index:40;background:var(--navy-dark);color:#fff;border-bottom:3px solid var(--gold);padding:10px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;background:none;border:none;color:#fff;cursor:pointer;padding:0;text-align:left}
+  .crest{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#d4a64a,#9a6c1c);color:var(--navy-dark);font-family:Georgia,serif;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .nav-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+  .nav-btn{background:none;border:none;color:#dbe5f1;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:600;font-size:14px}
+  .nav-btn.active,.nav-btn:hover{background:rgba(255,255,255,.14);color:#fff}
+  .container{max-width:1120px;margin:0 auto;padding:24px 18px 80px}
+  .section{display:none}.section.active{display:block}
+  .hero{background:linear-gradient(135deg,var(--navy-dark),var(--navy));color:#fff;border-radius:18px;padding:34px 28px;margin-bottom:22px;box-shadow:var(--shadow)}
+  .hero h1{margin:0 0 8px;font-size:30px}.hero p{margin:0;color:#dbe5f1;max-width:660px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:12px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .card h3{margin:0 0 6px;color:var(--navy);font-size:18px}
+  .kicker{font-size:11.5px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:3px}
+  .muted{color:var(--muted);font-size:13.5px}
+  .pill{display:inline-flex;align-items:center;padding:4px 10px;border-radius:99px;background:var(--paper);border:1px solid var(--border);font-size:12.5px;font-weight:600;margin:2px 4px 2px 0;cursor:pointer;color:var(--navy);text-decoration:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:10px;background:var(--navy);color:#fff;border:none;font-weight:700;cursor:pointer;text-decoration:none;font-size:14px}
+  .btn.gold{background:var(--gold)}
+  .search{width:100%;max-width:440px;padding:11px 14px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;margin-bottom:14px}
+  .modal-bg{display:none;position:fixed;inset:0;background:rgba(16,33,59,.45);z-index:80;align-items:center;justify-content:center;padding:16px}
+  .modal-bg.open{display:flex}
+  .modal{background:#fff;border-radius:16px;max-width:520px;width:100%;max-height:86vh;overflow:auto;padding:22px;box-shadow:0 18px 48px rgba(0,0,0,.28)}
+  .mobile-nav{display:none}
+  @media(max-width:700px){
+    .nav-tabs{display:none}
+    .mobile-nav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--border);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:50}
+    .mobile-nav button{background:none;border:none;font-size:11px;font-weight:600;color:var(--muted);padding:6px 2px;cursor:pointer}
+    .mobile-nav button.active{color:var(--navy)}
+  }
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <button class="brand" onclick="show('home')">
+    <div class="crest">__MONOGRAM__</div>
+    <div><div class="serif" style="font-weight:700;font-size:17px" id="brand-title">__SITE_TITLE__</div><div style="font-size:11px;color:#cbd5e1;text-transform:uppercase" id="brand-sub"></div></div>
+  </button>
+  <div class="nav-tabs">
+    <button class="nav-btn active" id="nav-home" onclick="show('home')">Overview</button>
+    <button class="nav-btn" id="nav-tree" onclick="show('tree')">Branches</button>
+    <button class="nav-btn" id="nav-people" onclick="show('people')">People</button>
+    <button class="nav-btn" id="nav-places" onclick="show('places')">Places &amp; Graves</button>
+    <button class="nav-btn" id="nav-reports" onclick="show('reports')">Reports</button>
+  </div>
+</nav>
+
+<main class="container">
+  <section class="section active" id="sec-home">
+    <div class="hero">
+      <h1 id="hero-title">__SITE_TITLE__</h1>
+      <p id="hero-sub"></p>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn gold" onclick="unlockVault()">Unlock Exact Dates</button>
+        <button class="btn" onclick="show('people')">Browse People</button>
+      </div>
+    </div>
+    <span class="kicker">Family Branches</span>
+    <div class="grid" id="branch-cards"></div>
+  </section>
+
+  <section class="section" id="sec-tree">
+    <span class="kicker">Interactive Branches</span>
+    <h2 style="margin-top:0">Family Branch Explorer</h2>
+    <div id="branch-tabs" style="margin-bottom:14px"></div>
+    <div class="grid" id="branch-members"></div>
+  </section>
+
+  <section class="section" id="sec-people">
+    <span class="kicker">Search &amp; Directory</span>
+    <h2 style="margin-top:0">All Documented Relatives</h2>
+    <input class="search" id="search-box" type="search" placeholder="Search name, town, cemetery, or year..." oninput="renderPeople()" />
+    <div class="grid" id="people-grid"></div>
+  </section>
+
+  <section class="section" id="sec-places">
+    <span class="kicker">Hometowns, Historic Streets &amp; Memorials</span>
+    <h2 style="margin-top:0">Places &amp; Cemetery Visit Guide</h2>
+    <h3>Ancestral Origins</h3>
+    <div class="grid" id="origins-grid"></div>
+    <h3 style="margin-top:24px">Historic Residences (Deceased Only)</h3>
+    <div class="grid" id="resi-grid"></div>
+    <h3 style="margin-top:24px">Cemeteries &amp; Burial Plots</h3>
+    <div class="grid" id="cem-grid"></div>
+  </section>
+
+  <section class="section" id="sec-reports">
+    <span class="kicker">Printable Reports &amp; Scans</span>
+    <h2 style="margin-top:0">Reports &amp; Sources</h2>
+    <div class="grid">
+      <div class="card"><h3>Web Edition PDF</h3><p class="muted">Living relatives show birth year only.</p><a class="btn" id="web-pdf-link" download>Download Web PDF</a></div>
+      <div class="card"><h3>Full PDF (Encrypted)</h3><p class="muted">Enter the family passphrase to decrypt exact dates.</p><button class="btn gold" onclick="downloadFullPdf()">Unlock &amp; Download Full PDF</button></div>
+    </div>
+    <h3 style="margin-top:24px">Historical Documents</h3>
+    <div class="grid" id="docs-grid"></div>
+    <h3 style="margin-top:24px">Sources</h3>
+    <div class="card" id="sources-list"></div>
+  </section>
+</main>
+
+<nav class="mobile-nav">
+  <button id="mnav-home" class="active" onclick="show('home')">Home</button>
+  <button id="mnav-tree" onclick="show('tree')">Branches</button>
+  <button id="mnav-people" onclick="show('people')">People</button>
+  <button id="mnav-places" onclick="show('places')">Places</button>
+  <button id="mnav-reports" onclick="show('reports')">Reports</button>
+</nav>
+
+<div class="modal-bg" id="person-modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal" id="person-modal-body"></div>
+</div>
+
+<script>
+const PUBLIC_DATA = /*__PUBLIC_DATA__*/;
+const ENCRYPTED_DATES = /*__ENCRYPTED_DATES__*/;
+const CFG = PUBLIC_DATA.config || {};
+const PEOPLE = JSON.parse(JSON.stringify(PUBLIC_DATA.people || {}));
+const FAMILIES = JSON.parse(JSON.stringify(PUBLIC_DATA.families || {}));
+const SOURCES = PUBLIC_DATA.sources || {};
+const DOCS = PUBLIC_DATA.documents || [];
+let activeBranch = CFG.default_branch || (CFG.branches && CFG.branches[0] && CFG.branches[0].key) || "branch1";
+
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const normPass = p => p.trim().toLowerCase().replace(/\s+/g, " ");
+const datesStr = p => [p.birth, p.death].filter(Boolean).join(" – ") || (p.living ? "Living" : "Dates unknown");
+
+function show(sec) {
+  ["home","tree","people","places","reports"].forEach(s => {
+    document.getElementById("sec-"+s).classList.toggle("active", s===sec);
+    document.getElementById("nav-"+s).classList.toggle("active", s===sec);
+    document.getElementById("mnav-"+s).classList.toggle("active", s===sec);
+  });
+  if (sec==="people") renderPeople();
+  if (sec==="tree") renderBranch();
+  if (sec==="places") renderPlaces();
+  window.scrollTo(0, 0);
+}
+
+async function decryptObj(obj, pass) {
+  const b2u = b => Uint8Array.from(atob(b), c => c.charCodeAt(0));
+  const bk = await crypto.subtle.importKey("raw", new TextEncoder().encode(normPass(pass)), "PBKDF2", false, ["deriveKey"]);
+  const k = await crypto.subtle.deriveKey({ name:"PBKDF2", salt:b2u(obj.salt), iterations:obj.iter, hash:"SHA-256" }, bk, { name:"AES-GCM", length:256 }, false, ["decrypt"]);
+  return new Uint8Array(await crypto.subtle.decrypt({ name:"AES-GCM", iv:b2u(obj.iv) }, k, b2u(obj.ct)));
+}
+
+async function unlockVault() {
+  const pw = prompt("Enter the family passphrase:");
+  if (!pw) return;
+  try {
+    const plain = JSON.parse(new TextDecoder().decode(await decryptObj(ENCRYPTED_DATES, pw)));
+    for (const [id, d] of Object.entries(plain.people || {})) if (PEOPLE[id]) Object.assign(PEOPLE[id], d);
+    for (const [id, d] of Object.entries(plain.families || {})) if (FAMILIES[id]) Object.assign(FAMILIES[id], d);
+    sessionStorage.setItem("ft_pass", pw);
+    alert("Unlocked exact dates for living relatives.");
+    renderPeople();
+  } catch { alert("Incorrect passphrase."); }
+}
+
+async function downloadFullPdf() {
+  const pw = sessionStorage.getItem("ft_pass") || prompt("Enter the family passphrase:");
+  if (!pw) return;
+  try {
+    const enc = await (await fetch("vault/full_report.pdf.enc")).json();
+    const bytes = await decryptObj(enc, pw);
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([bytes], { type:"application/pdf" }));
+    a.download = (CFG.web_pdf || "Full_Report.pdf").replace("_Web.pdf", "_Full.pdf");
+    a.click();
+  } catch { alert("Could not decrypt PDF (check passphrase and HTTPS/server)."); }
+}
+
+function openPerson(id) {
+  const p = PEOPLE[id]; if (!p) return;
+  const res = (!p.living && p.residences && p.residences.length)
+    ? `<p><strong>Historic Addresses:</strong><br>${p.residences.map(r => `${esc(r.year)} — ${esc(r.address)}`).join("<br>")}</p>` : "";
+  const bur = (p.burial && p.burial.cemetery)
+    ? `<p><strong>Burial:</strong> ${esc(p.burial.cemetery)}${p.burial.plot ? ` (${esc(p.burial.plot)})` : ""}</p>` : "";
+  document.getElementById("person-modal-body").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0;color:var(--navy)">${esc(p.name)}</h2>
+      <button class="pill" onclick="document.getElementById('person-modal').classList.remove('open')">Close</button>
+    </div>
+    <p class="muted">${esc(datesStr(p))}${p.birth_place ? ` &bull; ${esc(p.birth_place)}` : ""}</p>
+    ${p.notes ? `<p>${esc(p.notes)}</p>` : ""}${res}${bur}
+    ${(p.documents||[]).length ? `<p><strong>Documents:</strong><br>${p.documents.map(d => `<a class="pill" href="${esc(d.pdf_url)}" target="_blank" rel="noopener">${esc(d.title)}</a>`).join("")}</p>` : ""}
+  `;
+  document.getElementById("person-modal").classList.add("open");
+}
+
+function renderPeople() {
+  const q = (document.getElementById("search-box").value || "").toLowerCase().trim();
+  const list = Object.values(PEOPLE).filter(p => !q || `${p.name} ${p.birth} ${p.death} ${p.birth_place} ${p.notes}`.toLowerCase().includes(q));
+  document.getElementById("people-grid").innerHTML = list.map(p =>
+    `<div class="card" style="cursor:pointer" onclick="openPerson('${esc(p.id)}')">
+      <h3>${esc(p.name)}</h3><div class="muted">${esc(datesStr(p))}</div>
+      ${p.birth_place ? `<div class="muted">${esc(p.birth_place)}</div>` : ""}
+    </div>`).join("");
+}
+
+function renderBranch() {
+  const branches = CFG.branches || [];
+  document.getElementById("branch-tabs").innerHTML = branches.map(b =>
+    `<button class="pill" onclick="activeBranch='${esc(b.key)}';renderBranch()">${esc(b.label)}</button>`).join("");
+  const members = Object.values(PEOPLE).filter(p => p.line === activeBranch);
+  document.getElementById("branch-members").innerHTML = members.map(p =>
+    `<div class="card" style="cursor:pointer" onclick="openPerson('${esc(p.id)}')"><h3>${esc(p.name)}</h3><div class="muted">${esc(datesStr(p))}</div></div>`).join("");
+}
+
+function renderPlaces() {
+  const origins = CFG.ancestral_origins || [];
+  document.getElementById("origins-grid").innerHTML = origins.map(o =>
+    `<div class="card"><span class="kicker">${esc(o.region)}</span><h3>${esc(o.town)}</h3><p class="muted">${esc(o.note)}</p>
+     <div>${(o.ids||[]).filter(id=>PEOPLE[id]).map(id=>`<button class="pill" onclick="openPerson('${esc(id)}')">${esc(PEOPLE[id].name)}</button>`).join("")}</div>
+     <a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(o.query||o.town)}">Google Maps &rarr;</a></div>`).join("");
+  const resi = Object.values(PEOPLE).filter(p => !p.living && p.residences && p.residences.length);
+  document.getElementById("resi-grid").innerHTML = resi.map(p =>
+    `<div class="card"><h3>${esc(p.name)}</h3>${p.residences.map(r=>`<div class="muted"><strong>${esc(r.year)}:</strong> ${esc(r.address)}</div>`).join("")}</div>`).join("") || `<div class="card muted">No historic residences added yet.</div>`;
+  const cem = Object.values(PEOPLE).filter(p => p.burial && p.burial.cemetery);
+  document.getElementById("cem-grid").innerHTML = cem.map(p =>
+    `<div class="card"><h3>${esc(p.burial.cemetery)}</h3><div class="muted">${esc(p.name)} (${esc(datesStr(p))})</div>${p.burial.plot?`<span class="pill">${esc(p.burial.plot)}</span>`:""}</div>`).join("") || `<div class="card muted">No burials added yet.</div>`;
+}
+
+// Init
+document.getElementById("brand-title").textContent = CFG.site_short_title || CFG.site_title || "Family Heritage";
+document.getElementById("brand-sub").textContent = CFG.site_subtitle || "";
+document.getElementById("hero-title").textContent = CFG.site_title || "Family Heritage";
+document.getElementById("hero-sub").textContent = `${Object.keys(PEOPLE).length} documented relatives across ${Object.keys(FAMILIES).length} families and ${DOCS.length} archived documents.`;
+document.getElementById("web-pdf-link").href = CFG.web_pdf || "#";
+document.getElementById("branch-cards").innerHTML = (CFG.branches || []).map(b =>
+  `<div class="card"><h3>${esc(b.label)}</h3><button class="pill" onclick="activeBranch='${esc(b.key)}';show('tree')">Open Branch &rarr;</button></div>`).join("");
+document.getElementById("docs-grid").innerHTML = DOCS.map(d =>
+  `<div class="card"><h3>${esc(d.title)}</h3><div class="muted">${esc(d.citation)}</div><a class="pill" href="${esc(d.pdf_url)}" target="_blank" rel="noopener">Open PDF</a></div>`).join("") || `<div class="card muted">Drop PDFs in sources/documents/ to populate.</div>`;
+document.getElementById("sources-list").innerHTML = Object.entries(SOURCES).map(([k,s]) =>
+  `<div style="margin-bottom:8px"><strong>[${esc(k)}] ${esc(s.title)}</strong> — <span class="muted">${esc(s.detail)}</span></div>`).join("");
+</script>
+</body>
+</html>
