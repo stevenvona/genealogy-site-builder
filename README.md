@@ -117,3 +117,9 @@ python3 scripts/ftp_deploy.py --pull-submissions
 ```
 
 `--upload` preserves remote `submissions/{pending,approved,rejected}/` and `photos/live_manifest.json`.
+
+---
+
+## Credits
+
+Built with **Antigravity** using ideas and direction from **stevenvona**.
