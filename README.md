@@ -28,6 +28,16 @@ This repository follows a **secure split architecture**: the engine, templates, 
 
 ---
 
+## Live Demo
+
+An interactive **100% fictional** 5-generation example (*Holloway–Castellano Family Heritage*) is configured to deploy automatically to **GitHub Pages** via [`.github/workflows/deploy-demo.yml`](.github/workflows/deploy-demo.yml):
+
+- **Demo URL (once GitHub Pages is enabled in repo Settings → Pages → Source: GitHub Actions):** `https://stevenvona.github.io/genealogy-site-builder/`
+- **Demo Vault Passphrase:** `sample-demo-passphrase` *(unlocks exact living dates, date-bearing notes, living residences, and the encrypted full PDF right in your browser)*
+- **Note on static hosting:** GitHub Pages serves the static demo (tree visualization, search, synthetic document previews, and AES-256-GCM unlock all work over HTTPS). The PHP submission & admin review queue (`api/submit.php`, `review.html`) requires a PHP-capable web host.
+
+---
+
 ## Requirements
 
 - **Python 3** with **Pillow** (`pip install pillow`)
@@ -43,14 +53,16 @@ Out of the box, the repo builds cleanly using `family_config.example.json` and `
 
 ```bash
 python3 scripts/build_family_tree.py
-python3 scripts/build_website.py
+python3 scripts/build_website.py --demo
 python3 -m http.server 8080 --directory website
 ```
 
+Passing `--demo` also invokes `scripts/generate_demo_assets.py` to generate synthetic fictional archival PDF scans and vintage portrait cards in a temporary scratch directory (never touching `sources/` or Git) and enables the interactive demo unlock banner. Run `python3 scripts/build_website.py` without `--demo` for standard builds.
+
 What this generates (all gitignored):
-- `Sample_Family_Genealogy.ged` (GEDCOM 5.5.1)
-- `Sample_Family_Genealogy.pdf` (Full summary PDF)
-- `website/` (ready-to-host site with `index.html`, `review.html`, `vault/`, `api/`, `.htaccess`, `robots.txt`, and `submissions/.htaccess`)
+- `Holloway_Castellano_Sample_Genealogy.ged` (GEDCOM 5.5.1)
+- `Holloway_Castellano_Sample_Genealogy.pdf` (Multi-page summary PDF)
+- `website/` (ready-to-host site with `index.html`, `review.html`, `vault/`, `docs/`, `photos/`, `api/`, `.htaccess`, `robots.txt`, and `submissions/.htaccess`)
 
 Note: for sample builds without a passphrase configured, `build_website.py` uses `sample-demo-passphrase` to encrypt the demo vault.
 

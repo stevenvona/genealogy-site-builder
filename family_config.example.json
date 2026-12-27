@@ -1,8 +1,8 @@
 {
-  "site_title": "Sample Family Heritage",
-  "site_short_title": "Sample Family",
-  "site_subtitle": "Family Tree & Archive",
-  "monogram": "SF",
+  "site_title": "Holloway–Castellano Family Heritage",
+  "site_short_title": "Holloway–Castellano",
+  "site_subtitle": "Sample Family Tree & Archive",
+  "monogram": "HC",
   "data_file": "data/family.json",
   "passphrase_file": "secrets/passphrase.txt",
   "admin_pass_file": "secrets/admin-password.txt",
@@ -13,25 +13,39 @@
   "branches": [
     {
       "key": "branch1",
-      "label": "Line 1 — Surname A",
-      "root": "I_PAT_GF",
+      "label": "Holloway Line",
+      "root": "I_H_G1_M",
       "collapsed": []
     },
     {
       "key": "branch2",
-      "label": "Line 2 — Surname B",
-      "root": "I_MAT_GF",
+      "label": "Castellano Line",
+      "root": "I_C_G1_M",
       "collapsed": []
     }
   ],
   "ancestral_origins": [
     {
-      "town": "Example Hometown",
-      "region": "Country / Region",
-      "note": "Replace with your ancestral hometown details.",
-      "query": "Rome, Italy",
-      "ids": ["I_PAT_GF", "I_MAT_GF"]
+      "town": "Bridport",
+      "region": "Dorset, England",
+      "note": "Fictional origin of the Holloway line before Thomas and Clara sailed to New England in 1922.",
+      "query": "Bridport, Dorset, UK",
+      "ids": ["I_H_G1_M", "I_H_G1_F"]
+    },
+    {
+      "town": "Lucca",
+      "region": "Tuscany, Italy",
+      "note": "Fictional ancestral hill town of the Castellano and Conti families prior to their arrival in Massachusetts.",
+      "query": "Lucca, Tuscany, Italy",
+      "ids": ["I_C_G1_M", "I_C_G1_F"]
+    },
+    {
+      "town": "Millbrook",
+      "region": "Massachusetts, USA",
+      "note": "Fictional New England mill town where the Holloway and Castellano branches met in 1948.",
+      "query": "Massachusetts, USA",
+      "ids": ["I_H_G2_M", "I_C_G2_F", "I_H_G3_M", "I_ROOT"]
     }
   ],
-  "pdf_filename": "Sample_Family_Genealogy"
+  "pdf_filename": "Holloway_Castellano_Sample_Genealogy"
 }

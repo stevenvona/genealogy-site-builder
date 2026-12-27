@@ -9,6 +9,7 @@ Reads family_config.local.json (falling back to family_config.example.json) and 
   - Post-build anti-leak verification via scripts/privacy_check.py
 """
 
+import argparse
 import copy
 import hashlib
 import json
@@ -73,16 +74,16 @@ def mask_note_dates(note):
     return FULL_DATE_RE.sub(lambda m: m.group(2), note) if note else note
 
 
-def load_vault_passphrase():
+def load_vault_passphrase(passphrase_file, is_sample_data):
     env_pw = os.environ.get("FAMILY_PASSPHRASE", "").strip()
     if env_pw:
         return env_pw
-    if PASSPHRASE_FILE.is_file():
-        for line in PASSPHRASE_FILE.read_text(encoding="utf-8").splitlines():
+    if passphrase_file.is_file():
+        for line in passphrase_file.read_text(encoding="utf-8").splitlines():
             pw = line.strip()
             if pw and not pw.startswith("#"):
                 return pw
-    if bft.IS_SAMPLE_DATA:
+    if is_sample_data:
         print(
             "Notice: using 'sample-demo-passphrase' for placeholder sample build "
             "(set FAMILY_PASSPHRASE or create secrets/passphrase.txt for real data)."
@@ -90,20 +91,20 @@ def load_vault_passphrase():
         return "sample-demo-passphrase"
     print(
         f"ERROR: No vault passphrase found.\n"
-        f"Create {PASSPHRASE_FILE} (single-line passphrase) or set the FAMILY_PASSPHRASE environment variable.",
+        f"Create {passphrase_file} (single-line passphrase) or set the FAMILY_PASSPHRASE environment variable.",
         file=sys.stderr,
     )
     sys.exit(1)
 
 
-def load_or_create_admin_password():
-    if ADMIN_PASS_FILE.is_file():
-        for line in ADMIN_PASS_FILE.read_text(encoding="utf-8").splitlines():
+def load_or_create_admin_password(admin_pass_file):
+    if admin_pass_file.is_file():
+        for line in admin_pass_file.read_text(encoding="utf-8").splitlines():
             if line.lower().startswith("admin password:"):
                 pw = line.split(":", 1)[1].strip()
                 if pw:
                     return pw
-        raw = ADMIN_PASS_FILE.read_text(encoding="utf-8").strip()
+        raw = admin_pass_file.read_text(encoding="utf-8").strip()
         if raw:
             return raw.splitlines()[0].strip()
     words = [
@@ -111,10 +112,10 @@ def load_or_create_admin_password():
         "lantern", "garden", "willow", "amber", "cobalt", "sienna",
     ]
     pw = "-".join(secrets.choice(words) for _ in range(4)) + f"-{secrets.randbelow(90) + 10}"
-    ADMIN_PASS_FILE.parent.mkdir(parents=True, exist_ok=True)
-    ADMIN_PASS_FILE.write_text(f"Admin Password: {pw}\n", encoding="utf-8")
-    os.chmod(ADMIN_PASS_FILE, 0o600)
-    print(f"Generated admin password in {ADMIN_PASS_FILE} (chmod 600)")
+    admin_pass_file.parent.mkdir(parents=True, exist_ok=True)
+    admin_pass_file.write_text(f"Admin Password: {pw}\n", encoding="utf-8")
+    os.chmod(admin_pass_file, 0o600)
+    print(f"Generated admin password in {admin_pass_file} (chmod 600)")
     return pw
 
 
@@ -160,25 +161,79 @@ def write_privacy_files():
 
 
 def main():
+    ap = argparse.ArgumentParser(description="Build the family tree website and encrypted privacy vault.")
+    ap.add_argument(
+        "--demo",
+        action="store_true",
+        help="Build the public fictional demo using family_config.example.json, data/sample_family.json, and synthetic assets.",
+    )
+    args = ap.parse_args()
+
+    if args.demo:
+        cfg = bft.load_config(BASE_DIR / "family_config.example.json")
+        people, families, sources, is_sample = bft.load_data(BASE_DIR / "data" / "sample_family.json", config=cfg)
+        is_demo_sample = bool(is_sample)
+    else:
+        cfg = bft.load_config()
+        people, families, sources, is_sample = bft.load_data(config=cfg)
+        is_demo_sample = False
+
+    pdf_stem = cfg.get("pdf_filename", "Family_Genealogy")
+    pass_file = Path(cfg.get("passphrase_file", "secrets/passphrase.txt"))
+    if not pass_file.is_absolute():
+        pass_file = BASE_DIR / pass_file
+    admin_pass_file = Path(cfg.get("admin_pass_file", "secrets/admin-password.txt"))
+    if not admin_pass_file.is_absolute():
+        admin_pass_file = BASE_DIR / admin_pass_file
+
     for _d in (
         SCRATCH_DIR, WEB_DIR, VAULT_DIR, WEB_DOCS_DIR,
         SRC_PHOTOS_DIR, WEB_PHOTOS_DIR, WEB_API_DIR, WEB_SUB_DIR,
     ):
         _d.mkdir(parents=True, exist_ok=True)
 
-    passphrase = load_vault_passphrase()
+    if args.demo and is_demo_sample:
+        import generate_demo_assets as gda
+        demo_docs_dir = SCRATCH_DIR / "demo_docs"
+        demo_photos_dir = SCRATCH_DIR / "demo_photos"
+        shutil.rmtree(demo_docs_dir, ignore_errors=True)
+        shutil.rmtree(demo_photos_dir, ignore_errors=True)
+        gda.generate_demo_assets(demo_docs_dir, demo_photos_dir)
+        src_docs_dir = demo_docs_dir
+        src_photos_dir = demo_photos_dir
+        # Clear stale generated media so demo builds stay clean
+        for old_f in WEB_DOCS_DIR.iterdir():
+            if old_f.is_file():
+                old_f.unlink()
+        for old_f in WEB_PHOTOS_DIR.iterdir():
+            if old_f.is_file():
+                old_f.unlink()
+        passphrase = "sample-demo-passphrase"
+        print("Demo mode: using fictional sample dataset and synthetic archival docs/portraits.")
+    else:
+        src_docs_dir = SRC_DOCS_DIR
+        src_photos_dir = SRC_PHOTOS_DIR
+        passphrase = load_vault_passphrase(pass_file, is_sample)
 
     # Ensure full PDF exists
-    full_pdf_path = OUT_DIR / f"{PDF_STEM}.pdf"
-    if not full_pdf_path.exists():
-        bft.build_pdf(people=bft.PEOPLE, families=bft.FAMILIES, sources=bft.SOURCES, out_dir=OUT_DIR, config=CFG)
+    if args.demo and is_demo_sample:
+        full_pdf_path = bft.build_pdf(
+            people=people, families=families, sources=sources, out_dir=SCRATCH_DIR, config=cfg
+        )
+        full_pdf_copy = SCRATCH_DIR / f"{pdf_stem}_Full.pdf"
+        shutil.copy2(full_pdf_path, full_pdf_copy)
+        full_pdf_path = full_pdf_copy
+    else:
+        full_pdf_path = OUT_DIR / f"{pdf_stem}.pdf"
+        if not full_pdf_path.exists():
+            bft.build_pdf(people=people, families=families, sources=sources, out_dir=OUT_DIR, config=cfg)
 
     public_people, public_families = {}, {}
     private_vault = {"people": {}, "families": {}}
     living_count = 0
     masked_count = 0
 
-    for pid, p in bft.PEOPLE.items():
+    for pid, p in people.items():
         pub = copy.deepcopy(p)
         deceased = is_deceased(p)
         pub["living"] = not deceased
@@ -205,7 +260,7 @@ def main():
             private_vault["people"][pid] = priv
         public_people[pid] = pub
 
-    for fid, f in bft.FAMILIES.items():
+    for fid, f in families.items():
         pub_f = copy.deepcopy(f)
         h_dec = (not f["husb"]) or (not public_people[f["husb"]]["living"])
         w_dec = (not f["wife"]) or (not public_people[f["wife"]]["living"])
@@ -221,11 +276,11 @@ def main():
     bft.build_pdf(
         people=public_people,
         families=public_families,
-        sources=bft.SOURCES,
+        sources=sources,
         out_dir=SCRATCH_DIR,
-        config=CFG,
+        config=cfg,
     )
-    (WEB_DIR / f"{PDF_STEM}_Web.pdf").write_bytes((SCRATCH_DIR / f"{PDF_STEM}.pdf").read_bytes())
+    (WEB_DIR / f"{pdf_stem}_Web.pdf").write_bytes((SCRATCH_DIR / f"{pdf_stem}.pdf").read_bytes())
 
     # Encrypt vault via Node Web Crypto
     dates_plain = SCRATCH_DIR / "vault_dates_plain.json"
@@ -262,12 +317,13 @@ async function enc(buf, pass, iter) {
         raise RuntimeError(r.stderr)
     print(r.stdout.strip())
 
-    # Documents
+    # Documents (and attach resolved pdf_url / img_url directly to public_people)
     docs_catalog = {}
-    if SRC_DOCS_DIR.exists():
-        for p in bft.PEOPLE.values():
+    if src_docs_dir.exists():
+        for pid, p in people.items():
+            pub_docs = []
             for d in p.get("documents", []):
-                src_pdf = SRC_DOCS_DIR / d["src_file"]
+                src_pdf = src_docs_dir / d["src_file"]
                 if not src_pdf.exists():
                     continue
                 dst_pdf = WEB_DOCS_DIR / src_pdf.name
@@ -283,20 +339,26 @@ async function enc(buf, pass, iter) {
                     if img.width > 1400:
                         img = img.resize((1400, int(img.height * 1400 / img.width)), Image.Resampling.LANCZOS)
                     img.save(dst_jpg, "JPEG", quality=82, optimize=True)
-                docs_catalog.setdefault(d["id"], {
+                doc_entry = {
                     "id": d["id"],
                     "title": d["title"],
                     "year": d.get("year", ""),
                     "citation": d.get("citation", ""),
                     "pdf_url": f"docs/{src_pdf.name}",
                     "img_url": f"docs/{src_pdf.stem}.jpg",
-                })
+                }
+                docs_catalog.setdefault(d["id"], doc_entry)
+                pub_docs.append(doc_entry)
+            public_people[pid]["documents"] = pub_docs
+    else:
+        for pid in public_people:
+            public_people[pid]["documents"] = []
 
     # Portraits (EXIF stripped via JPEG re-encode)
     photo_exts = {".jpg", ".jpeg", ".png", ".webp"}
     photo_idx = (
-        {f.stem.lower(): f for f in SRC_PHOTOS_DIR.iterdir() if f.is_file() and f.suffix.lower() in photo_exts}
-        if SRC_PHOTOS_DIR.exists()
+        {f.stem.lower(): f for f in src_photos_dir.iterdir() if f.is_file() and f.suffix.lower() in photo_exts}
+        if src_photos_dir.exists()
         else {}
     )
     for pid, pub in public_people.items():
@@ -316,7 +378,7 @@ async function enc(buf, pass, iter) {
 
     # Privacy headers, robots.txt, PHP endpoints, hashed admin config
     write_privacy_files()
-    admin_pw = load_or_create_admin_password()
+    admin_pw = load_or_create_admin_password(admin_pass_file)
     salt = hashlib.sha256(b"ft-admin-v1:" + admin_pw.encode("utf-8")).hexdigest()[:32]
     ahash = hashlib.sha256((salt + ":" + admin_pw).encode("utf-8")).hexdigest()
     (WEB_API_DIR / "config.php").write_text(
@@ -325,8 +387,8 @@ async function enc(buf, pass, iter) {
         encoding="utf-8",
     )
 
-    site_title = CFG.get("site_title", "Family Heritage")
-    monogram = CFG.get("monogram", "FH")
+    site_title = cfg.get("site_title", "Family Heritage")
+    monogram = cfg.get("monogram", "FH")
 
     # Render review.html from template
     people_index = []
@@ -355,21 +417,26 @@ async function enc(buf, pass, iter) {
     (WEB_DIR / "review.html").write_text(review_html, encoding="utf-8")
 
     # Render index.html from template
+    pub_cfg = {
+        "site_title": site_title,
+        "site_short_title": cfg.get("site_short_title", "Family"),
+        "site_subtitle": cfg.get("site_subtitle", "Family Heritage"),
+        "monogram": monogram,
+        "default_focus_id": cfg.get("default_focus_id", next(iter(public_people))),
+        "default_branch": cfg.get("default_branch", "branch1"),
+        "branches": cfg.get("branches", []),
+        "ancestral_origins": cfg.get("ancestral_origins", []),
+        "web_pdf": f"{pdf_stem}_Web.pdf",
+    }
+    if is_demo_sample:
+        pub_cfg["demo_mode"] = True
+        pub_cfg["demo_passphrase_hint"] = "sample-demo-passphrase"
+
     public_data = {
-        "config": {
-            "site_title": site_title,
-            "site_short_title": CFG.get("site_short_title", "Family"),
-            "site_subtitle": CFG.get("site_subtitle", "Family Heritage"),
-            "monogram": monogram,
-            "default_focus_id": CFG.get("default_focus_id", next(iter(public_people))),
-            "default_branch": CFG.get("default_branch", "branch1"),
-            "branches": CFG.get("branches", []),
-            "ancestral_origins": CFG.get("ancestral_origins", []),
-            "web_pdf": f"{PDF_STEM}_Web.pdf",
-        },
+        "config": pub_cfg,
         "people": public_people,
         "families": public_families,
-        "sources": bft.SOURCES,
+        "sources": sources,
         "documents": list(docs_catalog.values()),
     }
     tpl = (SCRIPT_DIR / "website_template.html").read_text(encoding="utf-8")
@@ -387,9 +454,10 @@ async function enc(buf, pass, iter) {
     if not privacy_check.check_build(
         BASE_DIR,
         WEB_DIR,
-        people=bft.PEOPLE,
+        people=people,
         passphrase=passphrase,
         admin_password=admin_pw,
+        is_demo_sample=is_demo_sample,
     ):
         sys.exit(1)
 

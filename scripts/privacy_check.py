@@ -208,7 +208,14 @@ def check_git(base_dir=BASE_DIR):
     return True
 
 
-def check_build(base_dir=BASE_DIR, web_dir=None, people=None, passphrase=None, admin_password=None):
+def check_build(
+    base_dir=BASE_DIR,
+    web_dir=None,
+    people=None,
+    passphrase=None,
+    admin_password=None,
+    is_demo_sample=False,
+):
     base_dir = Path(base_dir)
     web_dir = Path(web_dir) if web_dir is not None else base_dir / "website"
     issues = []
@@ -244,6 +251,7 @@ def check_build(base_dir=BASE_DIR, web_dir=None, people=None, passphrase=None, a
             scan_targets[rel] = fp.read_text(encoding="utf-8", errors="ignore")
 
     # 4. Ensure secrets never appear in plaintext
+    # (The public demo passphrase may appear only in index.html when --demo runs on sample data.)
     secret_checks = [
         ("passphrase", passphrase),
         ("admin_password", admin_password),
@@ -252,6 +260,13 @@ def check_build(base_dir=BASE_DIR, web_dir=None, people=None, passphrase=None, a
         if secret_val and len(secret_val) >= 6:
             low_sec = secret_val.lower()
             for rel, content in scan_targets.items():
+                if (
+                    label == "passphrase"
+                    and is_demo_sample
+                    and secret_val == "sample-demo-passphrase"
+                    and rel == "index.html"
+                ):
+                    continue
                 if low_sec in content.lower():
                     issues.append(f"[SECRET-LEAK] plaintext {label} detected in website/{rel}")
 

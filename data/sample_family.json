@@ -2,88 +2,599 @@
   "sources": {
     "S1": {
       "title": "Starter Worksheet Intake",
-      "detail": "Initial placeholder family information modeled after Family_Tree_Starter_Worksheet.docx."
+      "detail": "Fictional sample family worksheet modeled after Family_Tree_Starter_Worksheet.docx."
+    },
+    "S2": {
+      "title": "SS Aurelia Passenger Manifest (1922)",
+      "detail": "Synthetic sample manifest recording the arrival of Thomas Holloway and Clara Bennett at Boston Harbor."
+    },
+    "S3": {
+      "title": "1930 Millbrook Census Extract",
+      "detail": "Synthetic sample enumeration sheet listing the Holloway household at 14 Harbor View St., Millbrook, MA."
+    },
+    "S4": {
+      "title": "Naturalization Petition No. 4821 (1934)",
+      "detail": "Synthetic sample court record documenting Matteo Castellano's petition for U.S. citizenship."
+    },
+    "S5": {
+      "title": "St. Jude Parish Marriage Register (1948)",
+      "detail": "Synthetic sample church ledger entry for Arthur Holloway and Elena Castellano."
+    },
+    "S6": {
+      "title": "Regional Cemetery Burial Ledgers",
+      "detail": "Synthetic plot indexes for Pine Ridge Cemetery and St. Jude Memorial Gardens."
     }
   },
   "people": {
-    "I_PAT_GF": {
-      "id": "I_PAT_GF",
-      "given": "Example",
-      "surname": "Grandfather",
-      "name": "Example Grandfather",
+    "I_H_G1_M": {
+      "id": "I_H_G1_M",
+      "given": "Thomas",
+      "surname": "Holloway",
+      "name": "Thomas Holloway",
       "alt_name": "",
       "sex": "M",
-      "birth": "01 Jan 1920",
-      "birth_place": "Example Hometown, Italy",
-      "death": "15 Jun 1995",
-      "death_place": "Anytown, USA",
+      "birth": "14 Feb 1894",
+      "birth_place": "Bridport, Dorset, England",
+      "death": "09 Nov 1971",
+      "death_place": "Millbrook, Massachusetts, USA",
       "line": "branch1",
-      "status": "family_doc",
-      "notes": "Placeholder paternal grandfather record (deceased — full dates visible publicly).",
-      "sources": ["S1"],
+      "status": "verified",
+      "notes": "Fictional ancestor. Worked as a rope maker in Dorset before emigrating to Massachusetts in April 1922 aboard the SS Aurelia, where he became a machinist.",
+      "sources": ["S1", "S2", "S3", "S6"],
       "residences": [
         {
-          "year": "1950",
-          "address": "100 Main St., Anytown, USA",
-          "note": "Example historic residence (deceased only)"
+          "year": "1930",
+          "address": "14 Harbor View St., Millbrook, MA",
+          "note": "Historic sample census residence (deceased)"
         }
       ],
       "burial": {
-        "cemetery": "Example Memorial Park",
-        "location": "Anytown, USA",
-        "plot": "Section A, Lot 1",
+        "cemetery": "Pine Ridge Cemetery",
+        "location": "Millbrook, Massachusetts, USA",
+        "plot": "Section B, Lot 14",
+        "fg_id": "",
+        "fg_url": ""
+      },
+      "documents": [
+        {
+          "id": "D_SHIP_1922",
+          "title": "1922 SS Aurelia Passenger Manifest",
+          "year": "1922",
+          "src_file": "1922_SS_Aurelia_Manifest_Sample.pdf",
+          "citation": "Synthetic Sample Archive, Manifest Folio 18, Line 4."
+        },
+        {
+          "id": "D_CENSUS_1930",
+          "title": "1930 Millbrook Census Extract",
+          "year": "1930",
+          "src_file": "1930_Millbrook_Census_Sample.pdf",
+          "citation": "Synthetic Sample Archive, District 12, Sheet 7A."
+        }
+      ],
+      "photo": ""
+    },
+    "I_H_G1_F": {
+      "id": "I_H_G1_F",
+      "given": "Clara",
+      "surname": "Bennett",
+      "name": "Clara Bennett",
+      "alt_name": "Clara Holloway",
+      "sex": "F",
+      "birth": "03 Aug 1897",
+      "birth_place": "Bridport, Dorset, England",
+      "death": "22 Apr 1978",
+      "death_place": "Millbrook, Massachusetts, USA",
+      "line": "branch1",
+      "status": "verified",
+      "notes": "Fictional ancestor. Skilled seamstress and avid gardener who kept detailed family letters across two generations.",
+      "sources": ["S1", "S2", "S3", "S6"],
+      "residences": [
+        {
+          "year": "1930",
+          "address": "14 Harbor View St., Millbrook, MA",
+          "note": "Historic sample census residence (deceased)"
+        }
+      ],
+      "burial": {
+        "cemetery": "Pine Ridge Cemetery",
+        "location": "Millbrook, Massachusetts, USA",
+        "plot": "Section B, Lot 14",
+        "fg_id": "",
+        "fg_url": ""
+      },
+      "documents": [
+        {
+          "id": "D_SHIP_1922",
+          "title": "1922 SS Aurelia Passenger Manifest",
+          "year": "1922",
+          "src_file": "1922_SS_Aurelia_Manifest_Sample.pdf",
+          "citation": "Synthetic Sample Archive, Manifest Folio 18, Line 5."
+        },
+        {
+          "id": "D_CENSUS_1930",
+          "title": "1930 Millbrook Census Extract",
+          "year": "1930",
+          "src_file": "1930_Millbrook_Census_Sample.pdf",
+          "citation": "Synthetic Sample Archive, District 12, Sheet 7A."
+        }
+      ],
+      "photo": ""
+    },
+    "I_C_G1_M": {
+      "id": "I_C_G1_M",
+      "given": "Matteo",
+      "surname": "Castellano",
+      "name": "Matteo Castellano",
+      "alt_name": "",
+      "sex": "M",
+      "birth": "19 Apr 1896",
+      "birth_place": "Lucca, Tuscany, Italy",
+      "death": "11 Jan 1969",
+      "death_place": "Millbrook, Massachusetts, USA",
+      "line": "branch2",
+      "status": "verified",
+      "notes": "Fictional ancestor. Trained as a stone mason in Tuscany and opened a small neighborhood bakery after settling in Millbrook.",
+      "sources": ["S1", "S4", "S6"],
+      "residences": [
+        {
+          "year": "1935",
+          "address": "42 Orchard Alley, Millbrook, MA",
+          "note": "Historic sample residence above the family bakery (deceased)"
+        }
+      ],
+      "burial": {
+        "cemetery": "St. Jude Memorial Gardens",
+        "location": "Millbrook, Massachusetts, USA",
+        "plot": "Olive Walk, Grave 8",
+        "fg_id": "",
+        "fg_url": ""
+      },
+      "documents": [
+        {
+          "id": "D_NAT_1934",
+          "title": "1934 Naturalization Petition",
+          "year": "1934",
+          "src_file": "1934_Castellano_Naturalization_Sample.pdf",
+          "citation": "Synthetic Sample Archive, Petition No. 4821."
+        }
+      ],
+      "photo": ""
+    },
+    "I_C_G1_F": {
+      "id": "I_C_G1_F",
+      "given": "Lucia",
+      "surname": "Conti",
+      "name": "Lucia Conti",
+      "alt_name": "Lucia Castellano",
+      "sex": "F",
+      "birth": "28 Sep 1900",
+      "birth_place": "Lucca, Tuscany, Italy",
+      "death": "06 May 1983",
+      "death_place": "Millbrook, Massachusetts, USA",
+      "line": "branch2",
+      "status": "verified",
+      "notes": "Fictional ancestor. Known for baking Sunday focaccia and organizing the parish festival each autumn.",
+      "sources": ["S1", "S6"],
+      "residences": [
+        {
+          "year": "1935",
+          "address": "42 Orchard Alley, Millbrook, MA",
+          "note": "Historic sample residence (deceased)"
+        }
+      ],
+      "burial": {
+        "cemetery": "St. Jude Memorial Gardens",
+        "location": "Millbrook, Massachusetts, USA",
+        "plot": "Olive Walk, Grave 9",
         "fg_id": "",
         "fg_url": ""
       },
       "documents": [],
       "photo": ""
     },
-    "I_MAT_GF": {
-      "id": "I_MAT_GF",
-      "given": "Example",
-      "surname": "Grandmother",
-      "name": "Example Grandmother",
+    "I_H_G2_M": {
+      "id": "I_H_G2_M",
+      "given": "Arthur",
+      "surname": "Holloway",
+      "name": "Arthur Holloway",
       "alt_name": "",
-      "sex": "F",
-      "birth": "12 Mar 1922",
-      "birth_place": "Example Hometown, Italy",
-      "death": "04 Nov 2002",
-      "death_place": "Anytown, USA",
-      "line": "branch2",
-      "status": "family_doc",
-      "notes": "Placeholder maternal grandmother record (deceased — full dates visible publicly).",
-      "sources": ["S1"],
-      "residences": [],
+      "sex": "M",
+      "birth": "12 Jun 1923",
+      "birth_place": "Millbrook, Massachusetts, USA",
+      "death": "18 Oct 2001",
+      "death_place": "Millbrook, Massachusetts, USA",
+      "line": "branch1",
+      "status": "verified",
+      "notes": "Fictional ancestor. Draftsman and amateur radio enthusiast who married Elena Castellano in 1948, uniting both branches.",
+      "sources": ["S1", "S3", "S5", "S6"],
+      "residences": [
+        {
+          "year": "1955",
+          "address": "215 Elmwood Ave., Millbrook, MA",
+          "note": "Historic sample family home (deceased)"
+        }
+      ],
       "burial": {
-        "cemetery": "Example Memorial Park",
-        "location": "Anytown, USA",
-        "plot": "Section A, Lot 1",
+        "cemetery": "Pine Ridge Cemetery",
+        "location": "Millbrook, Massachusetts, USA",
+        "plot": "Section D, Lot 22",
         "fg_id": "",
         "fg_url": ""
       },
+      "documents": [
+        {
+          "id": "D_CENSUS_1930",
+          "title": "1930 Millbrook Census Extract",
+          "year": "1930",
+          "src_file": "1930_Millbrook_Census_Sample.pdf",
+          "citation": "Synthetic Sample Archive, District 12, Sheet 7A."
+        },
+        {
+          "id": "D_MARR_1948",
+          "title": "1948 Holloway–Castellano Marriage Record",
+          "year": "1948",
+          "src_file": "1948_Holloway_Castellano_Marriage_Sample.pdf",
+          "citation": "Synthetic Sample Archive, St. Jude Parish Register Vol. 4."
+        }
+      ],
+      "photo": ""
+    },
+    "I_H_G2_F": {
+      "id": "I_H_G2_F",
+      "given": "Evelyn",
+      "surname": "Holloway",
+      "name": "Evelyn Holloway",
+      "alt_name": "Evelyn Miller",
+      "sex": "F",
+      "birth": "05 Mar 1927",
+      "birth_place": "Millbrook, Massachusetts, USA",
+      "death": "30 Aug 2012",
+      "death_place": "Hartford, Connecticut, USA",
+      "line": "branch1",
+      "status": "family_doc",
+      "notes": "Fictional ancestor. Elementary school librarian for 32 years.",
+      "sources": ["S1", "S3", "S6"],
+      "residences": [],
+      "burial": {
+        "cemetery": "Pine Ridge Cemetery",
+        "location": "Millbrook, Massachusetts, USA",
+        "plot": "Section D, Lot 31",
+        "fg_id": "",
+        "fg_url": ""
+      },
+      "documents": [
+        {
+          "id": "D_CENSUS_1930",
+          "title": "1930 Millbrook Census Extract",
+          "year": "1930",
+          "src_file": "1930_Millbrook_Census_Sample.pdf",
+          "citation": "Synthetic Sample Archive, District 12, Sheet 7A."
+        }
+      ],
+      "photo": ""
+    },
+    "I_H_G2_SP": {
+      "id": "I_H_G2_SP",
+      "given": "George",
+      "surname": "Miller",
+      "name": "George Miller",
+      "alt_name": "",
+      "sex": "M",
+      "birth": "17 Nov 1925",
+      "birth_place": "Hartford, Connecticut, USA",
+      "death": "14 Feb 1998",
+      "death_place": "Hartford, Connecticut, USA",
+      "line": "spouse",
+      "status": "family_doc",
+      "notes": "Fictional ancestor. Civil engineer and weekend woodworker.",
+      "sources": ["S1", "S6"],
+      "residences": [],
+      "burial": {
+        "cemetery": "Pine Ridge Cemetery",
+        "location": "Millbrook, Massachusetts, USA",
+        "plot": "Section D, Lot 31",
+        "fg_id": "",
+        "fg_url": ""
+      },
+      "documents": [],
+      "photo": ""
+    },
+    "I_C_G2_F": {
+      "id": "I_C_G2_F",
+      "given": "Elena",
+      "surname": "Castellano",
+      "name": "Elena Castellano",
+      "alt_name": "Elena Holloway",
+      "sex": "F",
+      "birth": "09 Oct 1925",
+      "birth_place": "Millbrook, Massachusetts, USA",
+      "death": "27 Dec 2008",
+      "death_place": "Millbrook, Massachusetts, USA",
+      "line": "branch2",
+      "status": "verified",
+      "notes": "Fictional ancestor. Bookkeeper for her parents' bakery and later volunteered with the town historical society.",
+      "sources": ["S1", "S5", "S6"],
+      "residences": [
+        {
+          "year": "1955",
+          "address": "215 Elmwood Ave., Millbrook, MA",
+          "note": "Historic sample family home (deceased)"
+        }
+      ],
+      "burial": {
+        "cemetery": "Pine Ridge Cemetery",
+        "location": "Millbrook, Massachusetts, USA",
+        "plot": "Section D, Lot 22",
+        "fg_id": "",
+        "fg_url": ""
+      },
+      "documents": [
+        {
+          "id": "D_MARR_1948",
+          "title": "1948 Holloway–Castellano Marriage Record",
+          "year": "1948",
+          "src_file": "1948_Holloway_Castellano_Marriage_Sample.pdf",
+          "citation": "Synthetic Sample Archive, St. Jude Parish Register Vol. 4."
+        }
+      ],
+      "photo": ""
+    },
+    "I_C_G2_M": {
+      "id": "I_C_G2_M",
+      "given": "Marco",
+      "surname": "Castellano",
+      "name": "Marco Castellano",
+      "alt_name": "",
+      "sex": "M",
+      "birth": "24 Jul 1929",
+      "birth_place": "Millbrook, Massachusetts, USA",
+      "death": "03 Mar 2015",
+      "death_place": "Boston, Massachusetts, USA",
+      "line": "branch2",
+      "status": "family_doc",
+      "notes": "Fictional ancestor. Jazz trumpeter and music teacher in Greater Boston.",
+      "sources": ["S1", "S6"],
+      "residences": [
+        {
+          "year": "1962",
+          "address": "18 Maple Terrace, Medford, MA",
+          "note": "Historic sample residence (deceased)"
+        }
+      ],
+      "burial": {
+        "cemetery": "St. Jude Memorial Gardens",
+        "location": "Millbrook, Massachusetts, USA",
+        "plot": "Cedar Row, Grave 3",
+        "fg_id": "",
+        "fg_url": ""
+      },
+      "documents": [],
+      "photo": ""
+    },
+    "I_C_G2_SP": {
+      "id": "I_C_G2_SP",
+      "given": "Rosa",
+      "surname": "Ferretti",
+      "name": "Rosa Ferretti",
+      "alt_name": "Rosa Castellano",
+      "sex": "F",
+      "birth": "11 Jan 1932",
+      "birth_place": "Providence, Rhode Island, USA",
+      "death": "19 Sep 2019",
+      "death_place": "Boston, Massachusetts, USA",
+      "line": "spouse",
+      "status": "family_doc",
+      "notes": "Fictional ancestor. Pianist and neighborhood choir director.",
+      "sources": ["S1", "S6"],
+      "residences": [],
+      "burial": {
+        "cemetery": "St. Jude Memorial Gardens",
+        "location": "Millbrook, Massachusetts, USA",
+        "plot": "Cedar Row, Grave 4",
+        "fg_id": "",
+        "fg_url": ""
+      },
+      "documents": [],
+      "photo": ""
+    },
+    "I_H_G3_M": {
+      "id": "I_H_G3_M",
+      "given": "Robert",
+      "surname": "Holloway",
+      "name": "Robert Holloway",
+      "alt_name": "",
+      "sex": "M",
+      "birth": "14 Sep 1950",
+      "birth_place": "Millbrook, Massachusetts, USA",
+      "death": "02 Apr 2020",
+      "death_place": "Cambridge, Massachusetts, USA",
+      "line": "branch1",
+      "status": "family_doc",
+      "notes": "Fictional ancestor. High school physics teacher who restored vintage cameras and digitized the first box of family prints.",
+      "sources": ["S1", "S6"],
+      "residences": [
+        {
+          "year": "1978",
+          "address": "307 River Rd., Millbrook, MA",
+          "note": "Historic sample residence (deceased)"
+        }
+      ],
+      "burial": {
+        "cemetery": "Pine Ridge Cemetery",
+        "location": "Millbrook, Massachusetts, USA",
+        "plot": "Section F, Lot 9",
+        "fg_id": "",
+        "fg_url": ""
+      },
+      "documents": [],
+      "photo": ""
+    },
+    "I_H_G3_SP": {
+      "id": "I_H_G3_SP",
+      "given": "Teresa",
+      "surname": "Navarro",
+      "name": "Teresa Navarro",
+      "alt_name": "Teresa Holloway",
+      "sex": "F",
+      "birth": "08 Feb 1952",
+      "birth_place": "Worcester, Massachusetts, USA",
+      "death": "",
+      "death_place": "",
+      "line": "spouse",
+      "status": "family_doc",
+      "notes": "Fictional living relative. Retired botanist and watercolorist. Exact birth date encrypted in the demo vault.",
+      "sources": ["S1"],
+      "residences": [
+        {
+          "year": "2022",
+          "address": "12 Cedar Lane, Somerville, MA",
+          "note": "Sample living address — encrypted in vault"
+        }
+      ],
+      "burial": null,
+      "documents": [],
+      "photo": ""
+    },
+    "I_H_G3_F": {
+      "id": "I_H_G3_F",
+      "given": "Margaret",
+      "surname": "Holloway",
+      "name": "Margaret Holloway",
+      "alt_name": "Margaret Park",
+      "sex": "F",
+      "birth": "22 Nov 1953",
+      "birth_place": "Millbrook, Massachusetts, USA",
+      "death": "",
+      "death_place": "",
+      "line": "branch1",
+      "status": "family_doc",
+      "notes": "Fictional living relative. Museum conservator specializing in works on paper.",
+      "sources": ["S1"],
+      "residences": [],
+      "burial": null,
+      "documents": [],
+      "photo": ""
+    },
+    "I_H_G3_SP2": {
+      "id": "I_H_G3_SP2",
+      "given": "David",
+      "surname": "Park",
+      "name": "David Park",
+      "alt_name": "",
+      "sex": "M",
+      "birth": "04 May 1951",
+      "birth_place": "Boston, Massachusetts, USA",
+      "death": "",
+      "death_place": "",
+      "line": "spouse",
+      "status": "family_doc",
+      "notes": "Fictional living relative. Urban planner and marathon runner.",
+      "sources": ["S1"],
+      "residences": [],
+      "burial": null,
+      "documents": [],
+      "photo": ""
+    },
+    "I_M_G3_M": {
+      "id": "I_M_G3_M",
+      "given": "Nathan",
+      "surname": "Miller",
+      "name": "Nathan Miller",
+      "alt_name": "",
+      "sex": "M",
+      "birth": "19 Jul 1956",
+      "birth_place": "Hartford, Connecticut, USA",
+      "death": "",
+      "death_place": "",
+      "line": "branch1",
+      "status": "family_doc",
+      "notes": "Fictional living relative. Boatbuilder and coastal photographer.",
+      "sources": ["S1"],
+      "residences": [],
+      "burial": null,
+      "documents": [],
+      "photo": ""
+    },
+    "I_C_G3_F": {
+      "id": "I_C_G3_F",
+      "given": "Sofia",
+      "surname": "Castellano",
+      "name": "Sofia Castellano",
+      "alt_name": "Sofia Reyes",
+      "sex": "F",
+      "birth": "26 Jun 1955",
+      "birth_place": "Boston, Massachusetts, USA",
+      "death": "",
+      "death_place": "",
+      "line": "branch2",
+      "status": "family_doc",
+      "notes": "Fictional living relative. Culinary historian collecting family recipes from Lucca and Millbrook.",
+      "sources": ["S1"],
+      "residences": [],
+      "burial": null,
+      "documents": [],
+      "photo": ""
+    },
+    "I_C_G3_SP": {
+      "id": "I_C_G3_SP",
+      "given": "Paul",
+      "surname": "Reyes",
+      "name": "Paul Reyes",
+      "alt_name": "",
+      "sex": "M",
+      "birth": "13 Dec 1954",
+      "birth_place": "Albany, New York, USA",
+      "death": "",
+      "death_place": "",
+      "line": "spouse",
+      "status": "family_doc",
+      "notes": "Fictional living relative. Architect and amateur astronomer.",
+      "sources": ["S1"],
+      "residences": [],
+      "burial": null,
+      "documents": [],
+      "photo": ""
+    },
+    "I_C_G3_M": {
+      "id": "I_C_G3_M",
+      "given": "Daniel",
+      "surname": "Castellano",
+      "name": "Daniel Castellano",
+      "alt_name": "",
+      "sex": "M",
+      "birth": "03 Mar 1958",
+      "birth_place": "Boston, Massachusetts, USA",
+      "death": "",
+      "death_place": "",
+      "line": "branch2",
+      "status": "family_doc",
+      "notes": "Fictional living relative. Luthiery hobbyist and software consultant.",
+      "sources": ["S1"],
+      "residences": [],
+      "burial": null,
       "documents": [],
       "photo": ""
     },
     "I_ROOT": {
       "id": "I_ROOT",
-      "given": "Starting",
-      "surname": "Person",
-      "name": "Starting Person",
+      "given": "Jordan",
+      "surname": "Holloway",
+      "name": "Jordan Holloway",
       "alt_name": "",
       "sex": "U",
-      "birth": "15 May 1980",
-      "birth_place": "Anytown, USA",
+      "birth": "15 May 1981",
+      "birth_place": "Cambridge, Massachusetts, USA",
       "death": "",
       "death_place": "",
       "line": "branch1",
       "status": "family_doc",
-      "notes": "Placeholder living person born 15 May 1980 — public build masks exact dates automatically.",
+      "notes": "Fictional archive maintainer. Graduated 20 May 2003 and began cataloging the sample family collection. Notice how full dates in living notes and residences are automatically masked until unlocked.",
       "sources": ["S1"],
       "residences": [
         {
-          "year": "2020",
-          "address": "999 Private Demo Lane, Anytown, USA",
-          "note": "Should be stripped from public output and encrypted in the vault."
+          "year": "2023",
+          "address": "88 Beacon Terrace, Brookline, MA",
+          "note": "Sample living residence — stripped from public HTML and encrypted in vault."
         }
       ],
       "burial": null,
@@ -92,18 +603,158 @@
     },
     "I_ROOT_SP": {
       "id": "I_ROOT_SP",
-      "given": "Spouse",
-      "surname": "Partner",
-      "name": "Spouse Partner",
+      "given": "Samira",
+      "surname": "Patel",
+      "name": "Samira Patel",
       "alt_name": "",
-      "sex": "U",
-      "birth": "20 Aug 1982",
-      "birth_place": "Anytown, USA",
+      "sex": "F",
+      "birth": "29 Aug 1983",
+      "birth_place": "Chicago, Illinois, USA",
       "death": "",
       "death_place": "",
       "line": "spouse",
       "status": "family_doc",
-      "notes": "Placeholder spouse/partner record (living — exact birth date encrypted in vault).",
+      "notes": "Fictional living relative. Pediatric librarian and avid hiker.",
+      "sources": ["S1"],
+      "residences": [],
+      "burial": null,
+      "documents": [],
+      "photo": ""
+    },
+    "I_H_G4_F": {
+      "id": "I_H_G4_F",
+      "given": "Claire",
+      "surname": "Holloway",
+      "name": "Claire Holloway",
+      "alt_name": "Claire Morales",
+      "sex": "F",
+      "birth": "11 Apr 1984",
+      "birth_place": "Cambridge, Massachusetts, USA",
+      "death": "",
+      "death_place": "",
+      "line": "branch1",
+      "status": "family_doc",
+      "notes": "Fictional living relative. Marine biologist living in coastal Maine.",
+      "sources": ["S1"],
+      "residences": [],
+      "burial": null,
+      "documents": [],
+      "photo": ""
+    },
+    "I_H_G4_SP": {
+      "id": "I_H_G4_SP",
+      "given": "Alex",
+      "surname": "Morales",
+      "name": "Alex Morales",
+      "alt_name": "",
+      "sex": "M",
+      "birth": "07 Oct 1982",
+      "birth_place": "Denver, Colorado, USA",
+      "death": "",
+      "death_place": "",
+      "line": "spouse",
+      "status": "family_doc",
+      "notes": "Fictional living relative. Ceramicist and coffee roaster.",
+      "sources": ["S1"],
+      "residences": [],
+      "burial": null,
+      "documents": [],
+      "photo": ""
+    },
+    "I_P_G4_F": {
+      "id": "I_P_G4_F",
+      "given": "Hannah",
+      "surname": "Park",
+      "name": "Hannah Park",
+      "alt_name": "",
+      "sex": "F",
+      "birth": "16 Feb 1982",
+      "birth_place": "Boston, Massachusetts, USA",
+      "death": "",
+      "death_place": "",
+      "line": "branch1",
+      "status": "family_doc",
+      "notes": "Fictional living relative. Structural engineer specializing in timber bridges.",
+      "sources": ["S1"],
+      "residences": [],
+      "burial": null,
+      "documents": [],
+      "photo": ""
+    },
+    "I_C_G4_M": {
+      "id": "I_C_G4_M",
+      "given": "Lucas",
+      "surname": "Reyes-Castellano",
+      "name": "Lucas Reyes-Castellano",
+      "alt_name": "",
+      "sex": "M",
+      "birth": "21 Sep 1985",
+      "birth_place": "Boston, Massachusetts, USA",
+      "death": "",
+      "death_place": "",
+      "line": "branch2",
+      "status": "family_doc",
+      "notes": "Fictional living relative. Industrial designer and cyclist.",
+      "sources": ["S1"],
+      "residences": [],
+      "burial": null,
+      "documents": [],
+      "photo": ""
+    },
+    "I_H_G5_F": {
+      "id": "I_H_G5_F",
+      "given": "Maya",
+      "surname": "Holloway",
+      "name": "Maya Holloway",
+      "alt_name": "",
+      "sex": "F",
+      "birth": "04 Jun 2012",
+      "birth_place": "Boston, Massachusetts, USA",
+      "death": "",
+      "death_place": "",
+      "line": "branch1",
+      "status": "family_doc",
+      "notes": "Fictional living relative (Generation 5).",
+      "sources": ["S1"],
+      "residences": [],
+      "burial": null,
+      "documents": [],
+      "photo": ""
+    },
+    "I_H_G5_M": {
+      "id": "I_H_G5_M",
+      "given": "Owen",
+      "surname": "Holloway",
+      "name": "Owen Holloway",
+      "alt_name": "",
+      "sex": "M",
+      "birth": "19 Jan 2015",
+      "birth_place": "Boston, Massachusetts, USA",
+      "death": "",
+      "death_place": "",
+      "line": "branch1",
+      "status": "family_doc",
+      "notes": "Fictional living relative (Generation 5).",
+      "sources": ["S1"],
+      "residences": [],
+      "burial": null,
+      "documents": [],
+      "photo": ""
+    },
+    "I_H_G5_M2": {
+      "id": "I_H_G5_M2",
+      "given": "Leo",
+      "surname": "Morales-Holloway",
+      "name": "Leo Morales-Holloway",
+      "alt_name": "",
+      "sex": "M",
+      "birth": "08 Nov 2016",
+      "birth_place": "Portland, Maine, USA",
+      "death": "",
+      "death_place": "",
+      "line": "branch1",
+      "status": "family_doc",
+      "notes": "Fictional living relative (Generation 5).",
       "sources": ["S1"],
       "residences": [],
       "burial": null,
@@ -112,22 +763,94 @@
     }
   },
   "families": {
-    "F_PARENTS": {
-      "id": "F_PARENTS",
-      "husb": "I_PAT_GF",
-      "wife": "I_MAT_GF",
-      "marr": "1945",
-      "marr_place": "Anytown, USA",
-      "children": ["I_ROOT"],
+    "F_H_G1": {
+      "id": "F_H_G1",
+      "husb": "I_H_G1_M",
+      "wife": "I_H_G1_F",
+      "marr": "10 Jun 1920",
+      "marr_place": "Bridport, Dorset, England",
+      "children": ["I_H_G2_M", "I_H_G2_F"],
+      "notes": "Both deceased — exact marriage date visible publicly."
+    },
+    "F_C_G1": {
+      "id": "F_C_G1",
+      "husb": "I_C_G1_M",
+      "wife": "I_C_G1_F",
+      "marr": "15 Sep 1924",
+      "marr_place": "Millbrook, Massachusetts, USA",
+      "children": ["I_C_G2_F", "I_C_G2_M"],
+      "notes": "Both deceased — exact marriage date visible publicly."
+    },
+    "F_H_G2": {
+      "id": "F_H_G2",
+      "husb": "I_H_G2_M",
+      "wife": "I_C_G2_F",
+      "marr": "18 Sep 1948",
+      "marr_place": "Millbrook, Massachusetts, USA",
+      "children": ["I_H_G3_M", "I_H_G3_F"],
+      "notes": "Unites the Holloway and Castellano branches."
+    },
+    "F_M_G2": {
+      "id": "F_M_G2",
+      "husb": "I_H_G2_SP",
+      "wife": "I_H_G2_F",
+      "marr": "02 May 1951",
+      "marr_place": "Millbrook, Massachusetts, USA",
+      "children": ["I_M_G3_M"],
+      "notes": ""
+    },
+    "F_C_G2": {
+      "id": "F_C_G2",
+      "husb": "I_C_G2_M",
+      "wife": "I_C_G2_SP",
+      "marr": "14 Jun 1953",
+      "marr_place": "Boston, Massachusetts, USA",
+      "children": ["I_C_G3_F", "I_C_G3_M"],
+      "notes": ""
+    },
+    "F_H_G3": {
+      "id": "F_H_G3",
+      "husb": "I_H_G3_M",
+      "wife": "I_H_G3_SP",
+      "marr": "23 Jun 1979",
+      "marr_place": "Millbrook, Massachusetts, USA",
+      "children": ["I_ROOT", "I_H_G4_F"],
+      "notes": "Living spouse — exact marriage date encrypted in vault."
+    },
+    "F_P_G3": {
+      "id": "F_P_G3",
+      "husb": "I_H_G3_SP2",
+      "wife": "I_H_G3_F",
+      "marr": "12 Aug 1978",
+      "marr_place": "Boston, Massachusetts, USA",
+      "children": ["I_P_G4_F"],
+      "notes": ""
+    },
+    "F_C_G3": {
+      "id": "F_C_G3",
+      "husb": "I_C_G3_SP",
+      "wife": "I_C_G3_F",
+      "marr": "07 Oct 1981",
+      "marr_place": "Boston, Massachusetts, USA",
+      "children": ["I_C_G4_M"],
       "notes": ""
     },
     "F_ROOT": {
       "id": "F_ROOT",
       "husb": "I_ROOT",
       "wife": "I_ROOT_SP",
-      "marr": "10 Jun 2010",
-      "marr_place": "Anytown, USA",
-      "children": [],
+      "marr": "14 May 2009",
+      "marr_place": "Brookline, Massachusetts, USA",
+      "children": ["I_H_G5_F", "I_H_G5_M"],
+      "notes": "Living couple — exact marriage date encrypted in vault."
+    },
+    "F_H_G4": {
+      "id": "F_H_G4",
+      "husb": "I_H_G4_SP",
+      "wife": "I_H_G4_F",
+      "marr": "22 Sep 2012",
+      "marr_place": "Portland, Maine, USA",
+      "children": ["I_H_G5_M2"],
       "notes": ""
     }
   }

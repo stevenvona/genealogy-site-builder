@@ -174,20 +174,35 @@ def build_pdf(people=None, families=None, sources=None, out_dir=None, config=Non
     for sid, s in srcs.items():
         rows.append(f"[{sid}] {s['title']} — {s['detail']}")
 
-    text_cmds = ["BT", "/F1 11 Tf", "50 750 Td", "15 TL"]
-    for idx, line in enumerate(rows[:44]):
-        safe = pdf_esc(line[:98])
-        text_cmds.append(f"({safe}) Tj" if idx == 0 else f"T* ({safe}) Tj")
-    text_cmds.append("ET")
-    stream = "\n".join(text_cmds).encode("latin-1")
+    lines_per_page = 46
+    pages = [rows[i : i + lines_per_page] for i in range(0, len(rows), lines_per_page)] or [[""]]
 
+    # Object layout: 1=Catalog, 2=Pages, 3=Font, then (page, content) pairs
+    page_obj_ids = [4 + i * 2 for i in range(len(pages))]
+    kids_ref = " ".join(f"{pid} 0 R" for pid in page_obj_ids)
     objs = [
         b"1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
-        b"2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
-        b"3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n",
-        b"4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
-        f"5 0 obj\n<< /Length {len(stream)} >>\nstream\n".encode("latin-1") + stream + b"\nendstream\nendobj\n",
+        f"2 0 obj\n<< /Type /Pages /Kids [{kids_ref}] /Count {len(pages)} >>\nendobj\n".encode("latin-1"),
+        b"3 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
     ]
+    for idx_page, page_rows in enumerate(pages):
+        p_obj = 4 + idx_page * 2
+        c_obj = p_obj + 1
+        text_cmds = ["BT", "/F1 10.5 Tf", "50 750 Td", "14.5 TL"]
+        for idx, line in enumerate(page_rows):
+            safe = pdf_esc(line[:96])
+            text_cmds.append(f"({safe}) Tj" if idx == 0 else f"T* ({safe}) Tj")
+        text_cmds.append("ET")
+        stream = "\n".join(text_cmds).encode("latin-1")
+        objs.append(
+            f"{p_obj} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] "
+            f"/Resources << /Font << /F1 3 0 R >> >> /Contents {c_obj} 0 R >>\nendobj\n".encode("latin-1")
+        )
+        objs.append(
+            f"{c_obj} 0 obj\n<< /Length {len(stream)} >>\nstream\n".encode("latin-1")
+            + stream
+            + b"\nendstream\nendobj\n"
+        )
     buf = bytearray(b"%PDF-1.4\n")
     offsets = [0]
     for obj in objs:
